@@ -53,6 +53,34 @@ export type Project = {
 export const projects: Project[] = [
   // ───────────────────────────── Automations ─────────────────────────────
   {
+    id: 'ai-agent-team',
+    title: '12-Agent AI Operations System',
+    category: 'automation',
+    platform: 'Claude Code',
+    description:
+      'A team of 12 AI agents built with Claude Code that runs every day on its own schedule: daily lead research for LMBP, inbox triage and clean-up, job-application prep and weekly GitHub research. Each agent has its own role, rules and logs. Automatic retries, a health-check agent, a live dashboard and a Telegram command center keep it reliable, and nothing is sent, posted or submitted without human approval.',
+    tools: ['Claude Code', 'Python', 'PowerShell', 'Task Scheduler', 'Claude in Chrome', 'Gmail API', 'Google Sheets API', 'Telegram Bot API', 'GitHub API'],
+    stats: [
+      { value: '12', label: 'AI agents on daily schedules' },
+      { value: '340+', label: 'Leads researched in the first 9 days' },
+      { value: '3×', label: 'Automatic retries before an alert' },
+    ],
+    steps: [
+      { label: 'Daily schedule', kind: 'schedule', detail: 'Windows Task Scheduler starts each agent at its own time: lead research in the morning, LinkedIn research at midday, inbox checks every 15 minutes, email clean-up at night, GitHub research weekly.' },
+      { label: 'Retry wrapper', kind: 'logic', detail: "Every run goes through a wrapper that reads the agent's end-of-run line. A failed run, or one that hangs past its time limit, is stopped and retried up to 3 times before a Telegram alert." },
+      { label: 'Claude Code agents', kind: 'ai', detail: 'Headless Claude Code runs each agent as a subagent with its own instructions, model and allowed tools, so a research agent can never send email and an inbox agent can never browse.', branches: ['Lead research', 'Inbox', 'Job prep', 'GitHub'] },
+      { label: 'Browser research', kind: 'action', detail: 'Claude in Chrome handles the work that needs a real browser, such as LinkedIn decision-maker research and job boards, with a daily page cap to stay well inside platform limits.' },
+      { label: 'Sheets & Gmail', kind: 'data', detail: "Lead agents log scored, source-linked leads to the client's Google Sheet. Inbox agents label mail, write reply drafts and move old promotional mail to Trash with a one-command restore." },
+      { label: 'Human approval', kind: 'router', detail: 'Agents prepare; people decide. Reply drafts are never sent, job applications are never submitted, and leads are never contacted without an explicit OK.', branches: ['Draft', 'Ready', 'Approved'] },
+      { label: 'Health check', kind: 'logic', detail: 'A plain-Python watchdog agent checks every morning that each agent ran on time, ended cleanly and logged no errors, then sends a one-line report.' },
+      { label: 'Klent HQ', kind: 'data', detail: "A live dashboard shows each agent at its desk with its status, last result, next run and 7-day activity chart, refreshed from the agents' own logs." },
+      { label: 'Jarvis (Telegram)', kind: 'notify', detail: 'A Telegram command center: alerts and summaries arrive on the phone, and any agent can be started with a plain-language message.' },
+    ],
+    liveLink: null,
+    githubLink: null,
+    repoNote: 'Private system',
+  },
+  {
     id: 'lmbp-lead-research',
     title: 'AI Lead Research Engine',
     category: 'automation',

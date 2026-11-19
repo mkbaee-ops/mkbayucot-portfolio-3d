@@ -19,13 +19,13 @@ export const profile = {
   photo: '/images/profile.webp',
 
   tagline:
-    'AI lead scoring, support bots and content pipelines in n8n, Zapier and Make, plus full-stack web apps built with Claude Code, Supabase and Vercel.',
+    'Multi-agent AI systems built with Claude Code, AI workflows in n8n, Zapier and Make, and full-stack web apps on Supabase and Vercel.',
 
   // Bio adapted from the current portfolio
   bio: "I'm an AI Automation Specialist building workflows and apps that replace manual operations with systems that scale. I design end-to-end automations in n8n, Zapier and Make, from lead capture and CRM nurture to AI-powered content pipelines and support triage, and I document every build so clients can run it themselves.",
 
   nowBuilding:
-    'Next step: AI Engineer. Alongside automation work I now build landing pages and full-stack web apps with Claude Code, GitHub, Supabase and Vercel, taking the same systems thinking from no-code workflows into production code.',
+    'Next step: AI Engineer. I now run a team of 12 AI agents built with Claude Code that research leads, manage email and prepare job applications on daily schedules, with retries, a health-check agent and a live dashboard, alongside full-stack web apps on GitHub, Supabase and Vercel.',
 
   // Only verifiable numbers here; client impact metrics live once, with context, in `experience`.
   stats: [
@@ -107,6 +107,11 @@ export const experience: Experience[] = [
     ],
     highlights: [
       {
+        lead: 'Multi-agent AI systems',
+        text: 'Built and run a team of 12 Claude Code agents on daily schedules, including lead research agents that logged 340+ researched leads for a client in their first 9 days, with automatic retries, a health-check agent and human approval before anything is sent.',
+        href: '#automations',
+      },
+      {
         lead: 'AI systems in code',
         text: 'Engineered a lead research engine in Claude Code and Python that finds, researches and scores companies with source-linked evidence, enriching only top-priority leads to cut spend on paid enrichment APIs.',
         href: '#automations',
@@ -134,7 +139,7 @@ export const experience: Experience[] = [
         text: 'Diagnose and rebuild broken workflows, triggers and filters and monitor them in production, then document every build with step-by-step maps and train clients to self-manage.',
       },
     ],
-    tools: ['Claude Code', 'Zapier', 'n8n', 'Make', 'GitHub', 'Supabase', 'Vercel', 'OpenAI', 'Groq', 'Google Sheets', 'Airtable'],
+    tools: ['Claude Code', 'Python', 'Zapier', 'n8n', 'Make', 'GitHub', 'Supabase', 'Vercel', 'OpenAI', 'Groq', 'Telegram', 'Google Sheets', 'Airtable'],
   },
   {
     role: 'Secretariat Staff',
@@ -169,6 +174,8 @@ export const stack: { name: string; icon?: string; core?: boolean }[] = [
   { name: 'Supabase', icon: '/icons/supabase.svg', core: true },
   { name: 'Vercel', icon: '/icons/vercel.svg', core: true },
   { name: 'GitHub', icon: '/icons/github.svg', core: true },
+  { name: 'Python' },
+  { name: 'Telegram Bots' },
   { name: 'Groq', icon: '/icons/groq.svg' },
   { name: 'HubSpot', icon: '/icons/hubspot.svg' },
   { name: 'ActiveCampaign', icon: '/icons/crm.svg' },
