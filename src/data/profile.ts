@@ -25,7 +25,7 @@ export const profile = {
   bio: "I'm an AI Automation Specialist building workflows and apps that replace manual operations with systems that scale. I design end-to-end automations in n8n, Zapier and Make, from lead capture and CRM nurture to AI-powered content pipelines and support triage, and I document every build so clients can run it themselves.",
 
   nowBuilding:
-    'Next step: AI Engineer. I now run a team of 12 AI agents built with Claude Code that research leads, manage email and prepare job applications on daily schedules, with retries, a health-check agent and a live dashboard, alongside full-stack web apps on GitHub, Supabase and Vercel.',
+    'Next step: AI Engineer. I now run a team of 13 AI agents built with Claude Code that research leads, manage email, prepare job applications and make kids learning videos, with retries, a health-check agent and a live dashboard, alongside full-stack web apps on GitHub, Supabase and Vercel.',
 
   // Only verifiable numbers here; client impact metrics live once, with context, in `experience`.
   stats: [
@@ -108,7 +108,7 @@ export const experience: Experience[] = [
     highlights: [
       {
         lead: 'Multi-agent AI systems',
-        text: 'Built and run a team of 12 Claude Code agents on daily schedules, including lead research agents that logged 340+ researched leads for a client in their first 9 days, with automatic retries, a health-check agent and human approval before anything is sent.',
+        text: 'Built and run a team of 13 Claude Code agents, including lead research agents that logged 340+ researched leads for a client in their first 9 days, with automatic retries, a health-check agent and human approval before anything is sent.',
         href: '#automations',
       },
       {
