@@ -33,7 +33,7 @@ export function TechStack({ quality }: { quality: Quality }) {
   return (
     <Section
       id="stack"
-      index="05"
+      index="06"
       eyebrow="Tech Stack"
       title={
         <>

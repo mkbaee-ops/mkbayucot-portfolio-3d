@@ -156,6 +156,44 @@
   animation: packet 1.2s linear infinite;
 }
 
+/* ---------- cinematic layer ---------- */
+.outline-number {
+  color: transparent;
+  -webkit-text-stroke: 1px rgb(34 211 238 / 0.16);
+  opacity: 0.9;
+}
+.vignette {
+  background: radial-gradient(120% 90% at 50% 45%, transparent 55%, rgb(0 0 0 / 0.55) 100%);
+}
+.grain {
+  opacity: 0.05;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation: grain 1.2s steps(6) infinite;
+  will-change: transform;
+}
+@keyframes grain {
+  0% { transform: translate(0, 0); }
+  20% { transform: translate(-3%, 2%); }
+  40% { transform: translate(2%, -3%); }
+  60% { transform: translate(-2%, -1%); }
+  80% { transform: translate(3%, 3%); }
+  100% { transform: translate(0, 0); }
+}
+.scanline {
+  background: linear-gradient(90deg, transparent, rgb(34 211 238 / 0.9), transparent);
+  box-shadow: 0 0 18px rgb(34 211 238 / 0.7);
+  animation: scan 6s cubic-bezier(0.6, 0, 0.4, 1) infinite;
+}
+@keyframes scan {
+  0% { transform: translateY(0); opacity: 0; }
+  10% { opacity: 1; }
+  70% { opacity: 0.6; }
+  100% { transform: translateY(100svh); opacity: 0; }
+}
+@media (pointer: coarse) {
+  .grain { display: none; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;

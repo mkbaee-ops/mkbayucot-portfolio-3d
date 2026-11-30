@@ -1,15 +1,15 @@
-import { motion } from 'framer-motion'
-import type { ReactNode } from 'react'
+import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion'
+import { useRef, type ReactNode } from 'react'
 
 export function Reveal({ children, delay = 0, className }: { children: ReactNode; delay?: number; className?: string }) {
   return (
     <motion.div
       className={className}
       // Slide only: content is never hidden, so nothing looks broken if the animation fires late
-      initial={{ y: 24 }}
-      whileInView={{ y: 0 }}
+      initial={{ y: 36, scale: 0.985, filter: 'blur(6px)' }}
+      whileInView={{ y: 0, scale: 1, filter: 'blur(0px)' }}
       viewport={{ once: true, margin: '-80px' }}
-      transition={{ duration: 0.7, delay, ease: [0.22, 1, 0.36, 1] }}
+      transition={{ duration: 0.9, delay, ease: [0.22, 1, 0.36, 1] }}
     >
       {children}
     </motion.div>
@@ -25,15 +25,42 @@ export function Section({ id, index, eyebrow, title, intro, children, className 
   children: ReactNode
   className?: string
 }) {
+  const ref = useRef<HTMLElement>(null)
+  const reduce = useReducedMotion()
+  const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'end start'] })
+  const numY = useTransform(scrollYProgress, [0, 1], [120, -160])
   return (
-    <section id={id} aria-labelledby={`${id}-title`} className={`relative mx-auto w-full max-w-6xl px-4 py-24 sm:px-6 md:py-32 ${className}`}>
-      <Reveal className="mb-10 max-w-2xl md:mb-14">
+    <section ref={ref} id={id} aria-labelledby={`${id}-title`} className={`relative mx-auto w-full max-w-6xl px-4 py-24 sm:px-6 md:py-32 ${className}`}>
+      <motion.span
+        aria-hidden="true"
+        style={reduce ? undefined : { y: numY }}
+        className="outline-number pointer-events-none absolute -top-6 right-2 select-none font-display text-[9rem] font-bold leading-none sm:text-[13rem] md:right-6"
+      >
+        {index}
+      </motion.span>
+      <Reveal className="relative mb-10 max-w-2xl md:mb-14">
+        <motion.span
+          aria-hidden="true"
+          initial={{ scaleX: 0 }}
+          whileInView={{ scaleX: 1 }}
+          viewport={{ once: true, margin: '-80px' }}
+          transition={{ duration: 1.1, ease: [0.22, 1, 0.36, 1] }}
+          className="mb-4 block h-px w-24 origin-left bg-gradient-to-r from-cyan to-transparent"
+        />
         <p className="eyebrow">
           <span className="text-muted">{index} /</span> {eyebrow}
         </p>
-        <h2 id={`${id}-title`} className="mt-3 text-3xl font-semibold text-fg sm:text-4xl md:text-5xl">
+        {/* Title card: the heading wipes open left to right, like a film title. Shown at once under reduced motion. */}
+        <motion.h2
+          id={`${id}-title`}
+          initial={reduce ? false : { clipPath: 'inset(-10% 100% -10% 0)' }}
+          whileInView={{ clipPath: 'inset(-10% 0% -10% 0)' }}
+          viewport={{ once: true, margin: '-80px' }}
+          transition={{ duration: 1.1, delay: 0.15, ease: [0.76, 0, 0.24, 1] }}
+          className="mt-3 text-3xl font-semibold text-fg sm:text-4xl md:text-5xl"
+        >
           {title}
-        </h2>
+        </motion.h2>
         {intro && <p className="mt-4 text-base leading-relaxed text-muted md:text-lg">{intro}</p>}
       </Reveal>
       {children}

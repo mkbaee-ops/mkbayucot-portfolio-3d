@@ -71,7 +71,7 @@ export function CaseStudies() {
   return (
     <Section
       id="case-studies"
-      index="04"
+      index="05"
       eyebrow="Engineering Case Studies"
       title={
         <>

@@ -85,7 +85,7 @@ export function WebProjects() {
   return (
     <Section
       id="web"
-      index="03"
+      index="04"
       eyebrow="Web Apps & Landing Pages"
       title={
         <>

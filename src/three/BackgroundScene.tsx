@@ -1,6 +1,7 @@
 import { Canvas, useFrame, useThree } from '@react-three/fiber'
 import { useEffect, useMemo, useRef } from 'react'
 import * as THREE from 'three'
+import { chapterNow } from '../lib/chapter'
 import type { Quality } from '../lib/device'
 import { glowTexture, palette } from './glow'
 
@@ -41,11 +42,35 @@ function mulberry32(seed: number) {
 
 const FLIGHT_DEPTH = 120
 
-/** Scroll → camera dolly through the scene, with gentle mouse parallax. */
+// One colour grade per chapter (fog + sky), all near-black so text contrast never changes: the shift is felt, not seen.
+const GRADES = ['#05060a', '#04080e', '#030a0e', '#05070f', '#060a10', '#04090c', '#06070d', '#050810', '#030a0d'].map(
+  (c) => new THREE.Color(c),
+)
+
+/**
+ * Scroll → camera dolly through the scene, with gentle mouse parallax.
+ * On every chapter change the camera "cuts": a quick push-in (FOV punch) with a slight roll, alternating direction,
+ * and the scene's colour grade eases to that chapter's.
+ */
 function CameraRig() {
   const look = useMemo(() => new THREE.Vector3(), [])
   const smooth = useRef(0)
+  const kick = useRef(0)
+  const seen = useRef(0)
+  const scene = useThree((s) => s.scene)
   useFrame((state, dt) => {
+    const ch = chapterNow()
+    if (ch.changedAt !== seen.current) {
+      seen.current = ch.changedAt
+      kick.current = 1
+    }
+    kick.current = THREE.MathUtils.damp(kick.current, 0, 2.4, dt)
+    const bell = Math.sin(kick.current * Math.PI) // 0 → 1 → 0 over the cut
+    const grade = GRADES[ch.index % GRADES.length]
+    const k = 1 - Math.exp(-2.2 * dt)
+    if (scene.background instanceof THREE.Color) scene.background.lerp(grade, k)
+    scene.fog?.color.lerp(grade, k)
+
     smooth.current = THREE.MathUtils.damp(smooth.current, input.scroll, 3, dt)
     const p = smooth.current
     const cam = state.camera
@@ -57,6 +82,13 @@ function CameraRig() {
     cam.position.z = tz
     look.set(cam.position.x * 0.6, cam.position.y * 0.5, tz - 10)
     cam.lookAt(look)
+    cam.rotateZ(bell * 0.05 * (ch.index % 2 ? 1 : -1))
+    const persp = cam as THREE.PerspectiveCamera
+    const fov = 55 + bell * 9
+    if (Math.abs(persp.fov - fov) > 0.01) {
+      persp.fov = fov
+      persp.updateProjectionMatrix()
+    }
   })
   return null
 }

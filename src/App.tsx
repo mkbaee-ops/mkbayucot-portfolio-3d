@@ -1,9 +1,12 @@
 import { MotionConfig } from 'framer-motion'
 import { lazy, Suspense, useEffect, useState } from 'react'
+import { ChapterCut, FilmOverlay, LetterboxIntro, ScrollProgress, SectionRail } from './components/Cinematic'
+import { useChapterTracking } from './lib/chapter'
 import { Nav } from './components/Nav'
 import { profile } from './data/profile'
 import { useQuality } from './lib/device'
 import { About } from './sections/About'
+import { AgentSystem } from './sections/AgentSystem'
 import { Automations } from './sections/Automations'
 import { CaseStudies } from './sections/CaseStudies'
 import { Contact } from './sections/Contact'
@@ -60,6 +63,7 @@ function useHashScroll() {
 
 export default function App() {
   useHashScroll()
+  useChapterTracking()
   const quality = useQuality()
   const ready = useAfterLoad(quality === 'lite')
   const [sceneShown, setSceneShown] = useState(false)
@@ -81,11 +85,17 @@ export default function App() {
         )}
       </div>
 
+      <ScrollProgress />
+      <FilmOverlay />
+      <LetterboxIntro />
+      <ChapterCut />
       <div className="relative z-10">
         <Nav />
+        <SectionRail />
         <main>
           <Hero />
           <About />
+          <AgentSystem />
           <Automations quality={quality} />
           <WebProjects />
           <CaseStudies />

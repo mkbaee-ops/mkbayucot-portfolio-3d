@@ -5,7 +5,7 @@ export function Experience() {
   return (
     <Section
       id="experience"
-      index="06"
+      index="07"
       eyebrow="Experience"
       title={
         <>

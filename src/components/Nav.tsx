@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 
 const LINKS = [
   { href: '#about', label: 'About' },
+  { href: '#system', label: 'System' },
   { href: '#automations', label: 'Automations' },
   { href: '#web', label: 'Web' },
   { href: '#case-studies', label: 'Case Studies' },

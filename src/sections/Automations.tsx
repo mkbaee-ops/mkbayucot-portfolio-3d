@@ -66,7 +66,7 @@ export function Automations({ quality }: { quality: Quality }) {
   return (
     <Section
       id="automations"
-      index="02"
+      index="03"
       eyebrow="Automation Projects"
       title={
         <>
