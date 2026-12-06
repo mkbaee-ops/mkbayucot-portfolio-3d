@@ -1,4 +1,0 @@
-User-agent: *
-Allow: /
-
-Sitemap: https://mkbayucot-portfolio-3d.vercel.app/sitemap.xml

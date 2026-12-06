@@ -1,50 +1,354 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#05060a" />
-    <meta name="color-scheme" content="dark" />
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mark Klent Bayucot · AI Automation Specialist</title>
+<meta name="description" content="Mark Klent Bayucot, AI Automation Specialist in Cebu, Philippines: workflow automation in n8n, Zapier and Make, AI-powered workflows, multi-agent systems and full-stack web apps.">
+<meta name="theme-color" content="#0d1640">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.png" type="image/png" sizes="64x64">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Mark Klent Bayucot · AI Automation Specialist">
+<meta property="og:description" content="Workflow automation in n8n, Zapier and Make, with AI where it helps. Plus multi-agent systems and full-stack web apps.">
+<meta property="og:image" content="https://mkbayucot-portfolio-3d.vercel.app/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Mark Klent Bayucot, AI Automation Specialist: a glowing orb with 16 orbiting agents in a lit space scene">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Mark Klent Bayucot · AI Automation Specialist">
+<meta name="twitter:description" content="Workflow automation in n8n, Zapier and Make, with AI where it helps. Plus multi-agent systems and full-stack web apps.">
+<meta name="twitter:image" content="https://mkbayucot-portfolio-3d.vercel.app/og-image.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="vendor/lenis.css">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">{ "imports": { "three": "./vendor/three.module.js", "three/addons/": "./vendor/jsm/" } }</script>
+</head>
+<body>
+<div id="loader" aria-hidden="true">
+  <svg viewBox="0 0 220 120" width="220" height="120"><text x="110" y="92" text-anchor="middle">MK</text></svg>
+</div>
+<script>
+  (function () {
+    var done = false, el = document.getElementById('loader');
+    window.__hideLoader = function () { if (done) return; done = true; document.documentElement.classList.add('loaded'); setTimeout(function () { el && el.remove(); }, 700); };
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) window.__hideLoader();
+    setTimeout(window.__hideLoader, 2500);
+  })();
+</script>
+<a class="skip" href="#contact">Skip to contact</a>
+<canvas id="gl" aria-hidden="true"></canvas>
+<div class="fallback-orb" aria-hidden="true"></div>
+<div class="flash" aria-hidden="true"></div>
+<div id="tags" aria-hidden="true"></div>
 
-    <title>Mark Klent Bayucot | AI Automation Specialist &amp; Developer</title>
-    <meta
-      name="description"
-      content="Mark Klent Bayucot is a remote AI Automation Specialist and developer in Cebu, Philippines, building multi-agent AI systems with Claude Code, AI-powered n8n, Zapier and Make workflows, Python automation and full-stack web apps with Claude Code, Supabase and Vercel."
-    />
-    <link rel="canonical" href="%VITE_SITE_URL%/" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<header class="nav">
+  <a class="brand" href="#top">Mark Klent Bayucot</a>
+  <nav class="links" id="menu" aria-label="Sections">
+    <a href="#journey">How it works</a>
+    <a href="#work">Workflows</a>
+    <a href="#services">Services</a>
+    <a href="#cases">Case studies</a>
+    <a href="#contact">Contact</a>
+  </nav>
+  <div class="nav-r">
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+    <a class="pill" href="mailto:mkbaee@gmail.com?subject=Book%20a%20call%3A%20automation%20project">Book a call</a>
+  </div>
+</header>
 
-    <!-- Open Graph / social -->
-    <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="Mark Klent Bayucot" />
-    <meta property="og:title" content="Mark Klent Bayucot | AI Automation Specialist" />
-    <meta
-      property="og:description"
-      content="Multi-agent AI systems, AI lead scoring, support bots and content pipelines, shown as live, animated 3D workflows."
-    />
-    <meta property="og:url" content="%VITE_SITE_URL%/" />
-    <meta property="og:image" content="%VITE_SITE_URL%/og-image.png" />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Mark Klent Bayucot, AI Automation Specialist: glowing node network" />
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Mark Klent Bayucot | AI Automation Specialist" />
-    <meta name="twitter:description" content="AI-powered automations and full-stack web apps, built for real operations." />
-    <meta name="twitter:image" content="%VITE_SITE_URL%/og-image.png" />
-    <link rel="alternate" type="text/plain" href="/llms.txt" title="LLM-readable profile" />
-    <!-- #static-profile is the build-time HTML for crawlers and no-JS visitors (scripts/crawlable.mjs). React replaces it. -->
-    <script>document.documentElement.classList.add('js')</script>
-    <style>
-      .js #static-profile { display: none }
-      #static-profile { max-width: 48rem; margin: auto; padding: 24px; color: #e6edf7; font-family: sans-serif; line-height: 1.6 }
-      #static-profile h1 { font-size: 2rem; font-weight: 700 }
-      #static-profile h2 { font-size: 1.4rem; font-weight: 700; margin-top: 2rem }
-      #static-profile h3 { font-weight: 700; margin-top: 1rem }
-      #static-profile a { color: #67e8f9; text-decoration: underline }
-    </style>
-  </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
-  </body>
+<nav class="rail" aria-hidden="true"><i></i><i></i><i></i><i></i></nav>
+
+<main>
+  <section id="top" class="hero" data-scene>
+    <div class="hero-copy">
+      <p class="kicker">AI Automation Specialist · Cebu, Philippines</p>
+      <h1>I automate the work your team <em>repeats every day.</em></h1>
+      <p class="lede">Workflows in n8n, Zapier and Make that connect your forms, CRM, email and Slack, with AI where it helps. Plus multi-agent systems and full-stack web apps.</p>
+      <div class="cta-row">
+        <a class="btn" href="mailto:mkbaee@gmail.com?subject=Book%20a%20call%3A%20automation%20project">Book a call</a>
+        <span class="hint">Scroll to step inside</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="dive" class="dive">
+    <div class="sticky">
+      <div class="dive-a">
+        <p class="kicker pillk">// A live client build</p>
+        <h2>One Slack message.<br>A full prospecting run.</h2>
+        <p class="dive-sub">An n8n system I built and run for a staffing agency: job search, filtering, enrichment, AI-written drafts and its own CRM.</p>
+      </div>
+      <div class="dive-b">
+        <h2>Follow one job posting<br>through it.</h2>
+      </div>
+    </div>
+  </section>
+
+  <section id="journey" class="journey" aria-label="How one job posting moves through the client workflow">
+    <div class="sticky">
+      <ol class="beats">
+        <li class="beat">
+          <p class="num">// 01 &nbsp;Asked</p>
+          <p class="big">1</p>
+          <p class="what">Slack message starts the whole run</p>
+          <p class="more">A recruiter types a role and a location. AI checks the request first; a vague one gets a Slack reply asking for a better search.</p>
+        </li>
+        <li class="beat">
+          <p class="num">// 02 &nbsp;Filtered</p>
+          <p class="big">Fit</p>
+          <p class="what">only real hiring companies in the client’s industry</p>
+          <p class="more">Other staffing agencies and off-industry posts are dropped and logged with the reason. Every job is checked against earlier runs, so nothing is worked twice.</p>
+        </li>
+        <li class="beat">
+          <p class="num">// 03 &nbsp;Enriched</p>
+          <p class="big"><span data-count="20">20</span></p>
+          <p class="what">companies at most per run, by design</p>
+          <p class="more">A cap on paid lookups keeps the client’s credits under control. Contacts come from an enrichment API, never guessed.</p>
+        </li>
+        <li class="beat">
+          <p class="num">// 04 &nbsp;Drafted</p>
+          <p class="big">0</p>
+          <p class="what">emails sent without the owner</p>
+          <p class="more">AI writes the outreach in the owner’s voice and saves it as a Gmail draft. He reads it and presses send.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="work" class="scene work" data-scene>
+    <div class="work-pin">
+      <div class="wrap work-head">
+        <p class="kicker rv">// 05 &nbsp;Workflows shipped</p>
+        <h2 class="rv">Real canvases, real steps.</h2>
+        <p class="work-note rv">n8n builds are client work. Zapier and Make builds are practice projects that show how I work on each platform. <a href="demo/">Run the client workflow live →</a></p>
+      </div>
+      <div class="strip" tabindex="0" aria-label="Workflow screenshots, scroll sideways">
+        <ul class="track">
+          <li class="card"><img src="img/n8n-job-poster-enrichment.webp" width="1600" height="449" loading="lazy" decoding="async" alt="n8n canvas showing the Job Poster Scraping & Enrichment workflow"><div><p class="num">n8n</p><h3>Job Poster Scraping &amp; Enrichment</h3><p>A recruiter types a query in Slack; the workflow scrapes live listings, enriches each hiring company and drafts a tailored outreach email.</p><dl><div><dt>25+</dt><dd>Workflow nodes</dd></div><div><dt>4</dt><dd>Sheet log branches</dd></div><div><dt>0</dt><dd>Manual prospecting hours</dd></div></dl></div></li>
+          <li class="card"><img src="img/n8n-ai-customer-support.webp" width="1153" height="366" loading="lazy" decoding="async" alt="n8n canvas showing the AI Customer Support workflow with a six-branch switch"><div><p class="num">n8n</p><h3>AI Customer Support Chatbot</h3><p>Classifies the issue, looks up the knowledge base, writes a personalized reply, logs to Sheets and escalates complaints immediately.</p><dl><div><dt>15+</dt><dd>Workflow nodes</dd></div><div><dt>6</dt><dd>AI response branches</dd></div><div><dt>100%</dt><dd>Free AI via Groq</dd></div></dl></div></li>
+          <li class="card"><img src="img/n8n-ai-content-generator.webp" width="1600" height="379" loading="lazy" decoding="async" alt="n8n canvas showing the 20-node AI Content Generator with five parallel AI branches"><div><p class="num">n8n</p><h3>AI Content Generator &amp; Publisher</h3><p>Turns one topic into a blog post, Instagram caption, LinkedIn post, X thread and email newsletter, then publishes and logs them.</p><dl><div><dt>20</dt><dd>Workflow nodes</dd></div><div><dt>8</dt><dd>Connected apps</dd></div><div><dt>5</dt><dd>Parallel AI outputs</dd></div></dl></div></li>
+          <li class="card"><img src="img/n8n-job-scraper.webp" width="1600" height="906" loading="lazy" decoding="async" alt="n8n canvas showing the AI Job Scraper and Resume Optimizer workflow"><div><p class="num">n8n</p><h3>AI Job Scraper + Resume Optimizer</h3><p>Scores each live listing against a master resume with AI, rewrites the resume to match, saves it to Drive and posts a Slack summary.</p><dl><div><dt>15+</dt><dd>Workflow nodes</dd></div><div><dt>4</dt><dd>Tools integrated</dd></div><div><dt>0</dt><dd>Manual input</dd></div></dl></div></li>
+          <li class="card"><img src="img/ai-kids-video-maker.webp" width="2304" height="816" loading="lazy" decoding="async" alt="Five frames from a generated toddler counting video: the chick character says hi, then balloons in different colours, a triangle and a heart"><div><p class="num">Claude Code + Python</p><h3>AI Kids Learning Video Maker</h3><p>Short vertical learning videos for toddlers starring an original cartoon chick, rendered on a laptop for free. A person reviews every video.</p><dl><div><dt>$0</dt><dd>Cost per video</dd></div><div><dt>~3 min</dt><dd>To render a Short</dd></div><div><dt>0</dt><dd>Uploads without review</dd></div></dl></div></li>
+          <li class="card"><img src="img/client-onboarding.webp" width="843" height="709" loading="lazy" decoding="async" alt="Zapier editor showing the 22-step Client Onboarding Zap with four path branches"><div><p class="num">Zapier · Practice build</p><h3>Client Onboarding Pipeline</h3><p>Creates a Drive folder, logs to Sheets, builds a Trello card, sends a personalized welcome email and alerts the team in Slack.</p><dl><div><dt>22</dt><dd>Zap steps</dd></div><div><dt>4</dt><dd>Parallel paths</dd></div><div><dt>0</dt><dd>Manual steps</dd></div></dl></div></li>
+          <li class="card"><img src="img/crm-outreach.webp" width="581" height="718" loading="lazy" decoding="async" alt="Zapier editor showing the CRM outreach sequence Zap with three lead-score paths"><div><p class="num">Zapier · Practice build</p><h3>CRM &amp; Sales Pipeline</h3><p>AI scores each lead Hot, Warm or Cold, logs it to a CRM tracker, creates a Trello deal card and fires a personalized email sequence.</p><dl><div><dt>3</dt><dd>Connected Zaps</dd></div><div><dt>44</dt><dd>Total steps</dd></div><div><dt>0</dt><dd>Manual handoffs</dd></div></dl></div></li>
+          <li class="card"><img src="img/make-ai-feedback-main.webp" width="1348" height="428" loading="lazy" decoding="async" alt="Make.com scenario showing webhook, OpenAI, router and three delivery branches"><div><p class="num">Make.com · Practice build</p><h3>AI Feedback Sentiment Analyzer</h3><p>OpenAI classifies sentiment: positive reviews go to social, negative ones escalate to support, and an SLA watchdog re-alerts Slack.</p><dl><div><dt>2</dt><dd>Linked scenarios</dd></div><div><dt>3</dt><dd>Sentiment routes</dd></div><div><dt>24h</dt><dd>SLA watchdog</dd></div></dl></div></li>
+          <li class="card"><img src="img/social-media-calendar.webp" width="512" height="708" loading="lazy" decoding="async" alt="Zapier editor showing the Social Media Content Calendar workflow"><div><p class="num">Zapier · Practice build</p><h3>Social Media Content Calendar</h3><p>When a post is approved in Sheets: AI captions per platform, a Trello design task, a Gmail brief, a Slack alert and a 24-hour reminder.</p><dl><div><dt>28</dt><dd>Zap steps</dd></div><div><dt>3</dt><dd>Platforms</dd></div><div><dt>24h</dt><dd>Pre-live reminder</dd></div></dl></div></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== after the journey: one lit scene per section ===== -->
+  <section id="results" class="scene results" data-scene>
+    <div class="wrap">
+      <p class="kicker rv">// 06 &nbsp;Proof</p>
+      <h2 class="rv">Real numbers from real runs.</h2>
+      <ul class="stats">
+        <li class="rv"><b data-n="20" data-suf="+h">20+h</b><span>of manual follow-up removed per week</span></li>
+        <li class="rv"><b data-n="99" data-suf="%">99%</b><span>uptime across the client workflows I monitor and maintain</span></li>
+        <li class="rv"><b data-n="15" data-suf="%">15%</b><span>avg. lift in click-through &amp; response on rebuilt lead-capture funnels</span></li>
+        <li class="rv"><b data-n="340" data-suf="+">340+</b><span>leads researched for one client in 9 days</span></li>
+        <li class="rv"><b>9 → 37</b><span>qualified leads per daily run, after one fix</span></li>
+        <li class="rv"><b data-n="16">16</b><span>AI agents working every day</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="services" class="scene services" data-scene>
+    <div class="wrap">
+      <p class="kicker rv">// 07 &nbsp;Services</p>
+      <h2 class="rv">What you can hire me for.</h2>
+      <div class="offers">
+        <article class="offer rv">
+          <h3>Your tools, talking to each other</h3>
+          <p>n8n, Zapier and Make workflows that connect your CRM, email, Slack and spreadsheets, so nothing is copied by hand.</p>
+          <dl><div><dt>20+h</dt><dd>manual follow-up removed per week</dd></div><div><dt>15%</dt><dd>average lift on rebuilt lead-capture funnels</dd></div></dl>
+          <a href="#work">Open the workflows</a>
+        </article>
+        <article class="offer rv">
+          <h3>Leads found while you sleep</h3>
+          <p>An AI research team finds companies that need you, checks them against your criteria, and finds the right person, with the source for every claim.</p>
+          <dl><div><dt>9 → 37</dt><dd>qualified leads per daily run</dd></div><div><dt>340+</dt><dd>leads in the first 9 days</dd></div></dl>
+          <a href="#case-lead-engine">See the lead engine</a>
+        </article>
+        <article class="offer rv">
+          <h3>An AI team for inbox and follow-ups</h3>
+          <p>Agents sort email, draft replies, chase follow-ups and report back by voice or Telegram. Nothing is sent without your OK.</p>
+          <dl><div><dt>16</dt><dd>agents, each with one job</dd></div><div><dt>3×</dt><dd>automatic retries before an alert</dd></div></dl>
+        </article>
+        <article class="offer rv">
+          <h3>Apps your clients can log into</h3>
+          <p>Full-stack web apps and portals with sign-in, roles and a database that enforces who sees what.</p>
+          <dl><div><dt>3</dt><dd>user roles</dd></div><div><dt>16</dt><dd>database access policies</dd></div></dl>
+          <a href="#case-talent-app">See the portal</a>
+        </article>
+      </div>
+      <ul class="chips rv" aria-label="Also">
+        <li>AI-Powered Workflows</li><li>Multi-Platform Integrations</li><li>Webhook &amp; API Pipelines</li>
+        <li>CRM &amp; Pipeline Automation</li><li>Data Sync &amp; Reporting</li><li>Audit &amp; Optimization</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="cases" class="scene cases" data-scene>
+    <div class="wrap">
+      <p class="kicker rv">// 08 &nbsp;Case studies</p>
+      <h2 class="rv">Three builds, start to finish.</h2>
+
+      <article class="case" id="case-staffing">
+        <div class="case-head rv">
+          <p class="num">n8n · Slack · Groq AI · JSearch · Prospeo · Google Sheets · Gmail</p>
+          <h3>Staffing Agency Prospecting System</h3>
+          <p class="sum">A live client system: a recruiter asks in Slack, and the workflow finds companies hiring, filters them, finds the contact and drafts the outreach.</p>
+        </div>
+        <ul class="case-lines rv">
+          <li><b>Problem</b> The agency’s recruiters spent their time searching job boards, checking who was a real fit and writing first emails by hand.</li>
+          <li><b>Build</b> An n8n workflow on the client’s own accounts: Slack trigger, AI query check, job search, agency and industry filters, de-duplication, capped enrichment, AI-written Gmail drafts and a 5-tab Google Sheets CRM.</li>
+        </ul>
+        <dl class="case-res"><div><dt>5</dt><dd>CRM tabs: jobs, leads, runs, filtered out, errors</dd></div><div><dt>20</dt><dd>Companies max per run, to protect credits</dd></div><div><dt>0</dt><dd>Emails sent without the owner</dd></div></dl>
+        <p class="rv"><a class="btn" href="demo/">Try the live demo →</a></p>
+        <button class="more-btn rv" type="button" aria-expanded="false" aria-controls="st-more">Read more</button>
+        <div class="case-more" id="st-more" hidden>
+          <div class="case-body">
+          <div><h4>Built to fail safely</h4><p>A separate error workflow catches any failure and logs it to the Errors tab. A job is only marked done when it was fully handled, so anything that failed or hit the run cap is picked up again on the next run instead of being lost.</p></div>
+          <div><h4>Built to stay clean</h4><p>Jobs and leads are de-duplicated against earlier runs, and every company that gets filtered out is logged with the reason, so the agency can see why a lead was skipped. Two helper workflows reset the de-duplication and clear the logs when needed.</p></div>
+          <div><h4>Built for the client to own</h4><p>Every node runs on the client’s own credentials, and the run settings (date range, run cap, phone lookups) live in one config step. Next: the client’s paid lead database as the first email lookup, with the current API as a fallback.</p></div>
+        </div>
+        <p class="note">Private client system, client name withheld. Workflow walkthrough available on request.</p>
+        </div>
+      </article>
+
+      <article class="case" id="case-lead-engine">
+        <div class="case-head rv">
+          <p class="num">Claude Code · Python · Scrapling</p>
+          <h3>AI Lead Research Engine</h3>
+          <p class="sum">One chat message runs a full, auditable lead research pass for LMBP’s Chat Operations team.</p>
+        </div>
+        <ul class="case-lines rv">
+          <li><b>Problem</b> Find companies hiring support staff, prove the need and find the right contact, with every claim backed by a source.</li>
+          <li><b>Build</b> A Claude Code + Python pipeline: 13 job-data sources, a 0–100 score, enrichment for Priority A only.</li>
+        </ul>
+        <dl class="case-res"><div><dt>9 → 37</dt><dd>Qualified leads per daily run</dd></div><div><dt>8 → 31</dt><dd>Verified contact emails per run</dd></div><div><dt>45 → 11</dt><dd>Companies rejected for “no fit”</dd></div></dl>
+        <button class="more-btn rv" type="button" aria-expanded="false" aria-controls="le-more">Read more</button>
+        <div class="case-more" id="le-more" hidden>
+          <div class="case-body">
+          <div><h4>The problem</h4><p>LMBP sells trained remote chat teams, and its sales process starts with a research SOP: find companies hiring support staff, prove they have a real need, and find the right person to contact, with every claim backed by a source. The goal was to run that SOP from a single chat message, without breaking any job board’s terms of use.</p></div>
+          <div><h4>Compliance over volume</h4><p>Postings come only from licensed APIs, public careers-board APIs and companies’ own websites. LinkedIn, Indeed and Glassdoor are never scraped, robots.txt is checked first, and there is no anti-bot bypass. Postings per run went from 720 to 1,261 the day the careers-board APIs went live, and every daily run since Oct 20 has screened more than 2,200.</p></div>
+          <div><h4>What broke</h4><p>571 of 577 rejections were “no industry fit”, including Calendly, Canva, Coinbase and Wise: industry keywords were matched against job-ad text, which describes the role, not the company. The fix: match on the company’s homepage only, use the curated target list when a company is on it, and let old rejections be re-judged.</p></div>
+        </div>
+        <p class="note">Daily runs before and after the fix (Oct 23 vs Oct 26, 2026). Latest run: 2,339 postings → 265 companies → 97 researched → 39 qualified leads and 17 verified emails. Private client code; code walkthrough available on request.</p>
+        </div>
+      </article>
+
+      <article class="case" id="case-talent-app">
+        <div class="case-head rv">
+          <p class="num">Next.js · Supabase · Vercel</p>
+          <h3>LMBP Talent App</h3>
+          <p class="sum">A public website plus a secure client portal where staffing clients browse and shortlist LMBP’s team.</p>
+          <img src="img/lmbp-talent-app.webp" width="1280" height="800" loading="lazy" decoding="async" alt="LMBP homepage: &quot;Systems first. Then scale.&quot; headline beside the LMBP Team logo">
+        </div>
+        <ul class="case-lines rv">
+          <li><b>Problem</b> Let clients see LMBP’s team and shortlist people, while each client sees only the people assigned to them.</li>
+          <li><b>Build</b> Next.js on Vercel with Supabase: 3 roles and Row Level Security on every table.</li>
+        </ul>
+        <dl class="case-res"><div><dt>3</dt><dd>User roles</dd></div><div><dt>16</dt><dd>Database access policies</dd></div><div><dt>5</dt><dd>Tables protected by RLS</dd></div></dl>
+        <p class="note rv">Live in production for LMBP on Vercel. <a href="https://lmbp-talent-app.vercel.app/" target="_blank" rel="noopener">Open the live app</a></p>
+        <button class="more-btn rv" type="button" aria-expanded="false" aria-controls="ta-more">Read more</button>
+        <div class="case-more" id="ta-more" hidden>
+          <div class="case-body">
+          <div><h4>The problem</h4><p>LMBP needed to show clients its remote team members and let them pick who they want, without emailing CVs around. Each client may only see the people assigned to them, and the LMBP team needs to track every shortlist from first pick to hire.</p></div>
+          <div><h4>Access in the database, not the UI</h4><p>Every table has Row Level Security: a client can only read employees assigned to them and only their own shortlist, even if they query the database directly. The service-role key never reaches the browser; the server uses it only after confirming the caller is an admin.</p></div>
+          <div><h4>What broke</h4><p>When LMBP wanted employee logins for its internal team hub, the existing policies blocked employees from the profiles the hub needs. The fix was a migration that adds the employee role, plus one narrow “staff read” policy, leaving client access exactly as tight as before.</p></div>
+        </div>
+        <p class="note">Private client repo. Code walkthrough available on request.</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+
+  <section id="process" class="scene process calm" data-scene>
+    <div class="wrap">
+      <p class="kicker rv">// 09 &nbsp;How a project runs</p>
+      <h2 class="rv">Four steps, no surprises.</h2>
+      <ol class="steps">
+        <li class="rv"><span>1</span><h3>Discovery call</h3><p>You tell me what is eating your time. We pick the one process worth fixing first.</p></li>
+        <li class="rv"><span>2</span><h3>Map the process</h3><p>I write the process down step by step and agree what is automated and what stays with a person.</p></li>
+        <li class="rv"><span>3</span><h3>Build and test</h3><p>I build it in n8n, Zapier, Make or code, and test it on your real cases before it goes live.</p></li>
+        <li class="rv"><span>4</span><h3>Hand-off and docs</h3><p>You get step-by-step maps and training so your team can run it. I can keep monitoring it too.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="tools" class="scene tools calm" data-scene>
+    <div class="wrap">
+      <p class="kicker rv">// 10 &nbsp;Tools</p>
+      <h2 class="rv">The stack.</h2>
+      <ul class="chips big-chips rv">
+        <li class="core">n8n</li><li class="core">Zapier</li><li class="core">Make</li><li class="core">Claude Code</li><li class="core">OpenAI</li><li class="core">Supabase</li><li class="core">Vercel</li><li class="core">GitHub</li>
+        <li>Python</li><li>Telegram Bots</li><li>Groq</li><li>HubSpot</li><li>ActiveCampaign</li><li>Airtable</li><li>Google Sheets</li><li>Apps Script</li><li>Google Calendar</li><li>Notion</li><li>Slack</li><li>Gmail</li><li>REST APIs</li><li>Webhooks</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="faq" class="scene faq calm" data-scene>
+    <div class="wrap narrow">
+      <p class="kicker rv">// 11 &nbsp;FAQ</p>
+      <h2 class="rv">Questions.</h2>
+      <div class="qa">
+        <details class="rv"><summary>Will anything be sent without my approval?</summary><p>No. Agents prepare; people decide. Reply drafts are never sent and leads are never contacted without an explicit OK.</p></details>
+        <details class="rv"><summary>Do you guess email addresses or scrape LinkedIn?</summary><p>No. Emails come from official APIs (Prospeo, Apollo) and are never guessed. LinkedIn, Indeed and Glassdoor are never scraped, and robots.txt is checked first.</p></details>
+        <details class="rv"><summary>Which platforms do you build on?</summary><p>n8n, Zapier and Make for workflows; Claude Code and Python for AI systems in code; GitHub, Supabase and Vercel for full-stack web apps.</p></details>
+        <details class="rv"><summary>Can my team run it after you hand it over?</summary><p>Yes. Every build is documented with step-by-step maps, and I train your team to self-manage it. I can keep monitoring it too.</p></details>
+        <details class="rv"><summary>What happens when an automation fails?</summary><p>In my agent system, a failed run is retried up to 3 times before an alert, and a health-check agent checks the team every morning.</p></details>
+        <details class="rv"><summary>Where are you based?</summary><p>Cebu, Philippines. I work remotely, in English and Filipino.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="scene contact" data-scene>
+    <div class="wrap contact-in">
+      <img class="me rv" src="img/profile.webp" width="400" height="400" loading="lazy" decoding="async" alt="Mark Klent Bayucot">
+      <p class="kicker rv">// 12 &nbsp;Contact</p>
+      <h2 class="rv">Book a call.</h2>
+      <p class="lede rv">You tell me what is eating your time. We pick the one process worth fixing first.</p>
+      <div id="book" class="booking rv">
+        <div class="book-frame" hidden>
+          <iframe title="Book a call with Mark Klent Bayucot" loading="lazy"></iframe>
+          <a class="open-book" target="_blank" rel="noopener">Open the booking page</a>
+        </div>
+        <div class="book-ph">
+          <p class="num">Booking calendar</p>
+          <p>Online booking will open here. Until then, book a call by email.</p>
+          <a class="btn" href="mailto:mkbaee@gmail.com?subject=Book%20a%20call%3A%20automation%20project">Book a call</a>
+        </div>
+      </div>
+      <ul class="contact-links rv">
+        <li><a href="mailto:mkbaee@gmail.com">mkbaee@gmail.com</a></li>
+        <li><a href="tel:+639150192618">+63 915 019 2618</a></li>
+        <li><a href="https://www.linkedin.com/in/mark-klent-bayucot-6a119528b/" target="_blank" rel="noopener">LinkedIn</a></li>
+        <li><a href="https://www.onlinejobs.ph/jobseekers/info/3453959" target="_blank" rel="noopener">OnlineJobs.ph</a></li>
+        <li><a href="https://github.com/mkbaee-ops" target="_blank" rel="noopener">GitHub</a></li>
+        <li><a href="Mark-Klent-Bayucot-Resume.pdf" target="_blank" rel="noopener">Resume (PDF)</a></li>
+      </ul>
+    </div>
+    <footer class="foot">© Mark Klent Bayucot · This page was built by Nova (Website Builder), one of the 16 agents.</footer>
+  </section>
+</main>
+
+<dialog id="zoom" aria-label="Enlarged screenshot">
+  <form method="dialog"><button class="zoom-x" aria-label="Close">Close</button></form>
+  <img alt="">
+  <p class="zoom-cap"></p>
+</dialog>
+
+<script src="vendor/gsap.min.js"></script>
+<script src="vendor/ScrollTrigger.min.js"></script>
+<script src="vendor/lenis.min.js"></script>
+<script type="module" src="main.js"></script>
+</body>
 </html>

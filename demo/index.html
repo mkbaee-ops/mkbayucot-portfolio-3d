@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Live Workflow Demo · Mark Klent Bayucot</title>
+<meta name="description" content="Run a public copy of Mark's n8n prospecting workflow on today's job boards: query check, job search, fit filter, de-duplication, scoring and a drafted email that is never sent.">
+<meta property="og:title" content="Live Workflow Demo · Mark Klent Bayucot">
+<meta property="og:description" content="Type a job title and watch a real prospecting workflow run on live job boards.">
+<meta property="og:image" content="../og-image.png">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="demo.css">
+</head>
+<body>
+<a class="skip" href="#run">Skip to the demo</a>
+<header class="top">
+  <a class="back" href="../#case-staffing">← Portfolio</a>
+  <p class="tag">Live demo</p>
+  <a class="pill" href="../#contact">Book a call</a>
+</header>
+
+<main>
+  <section class="intro">
+    <p class="kicker">// Live demo · runs on today’s job boards</p>
+    <h1>Run my prospecting <em>workflow.</em></h1>
+    <p class="lede">This is a public, smaller copy of the n8n system I built for a staffing agency. Type a role the way a recruiter would in Slack, and watch every step run on live postings. Nothing is ever sent.</p>
+  </section>
+
+  <section class="slack" id="run" aria-label="Start a run">
+    <div class="slack-head"><span class="hash">#</span>job-search <span class="bot">BOT · Prospecting</span></div>
+    <form class="composer" autocomplete="off">
+      <label class="sr" for="q">Job title to search</label>
+      <input id="q" name="q" maxlength="80" placeholder="Type a role, e.g. customer support" required>
+      <button type="submit" class="run">Run <span aria-hidden="true">→</span></button>
+    </form>
+    <div class="chips" aria-label="Examples">
+      <button type="button">customer support</button><button type="button">sales</button><button type="button">software engineer</button><button type="button">virtual assistant</button><button type="button">data analyst</button>
+    </div>
+    <p class="reply" hidden></p>
+  </section>
+
+  <section class="flow" aria-label="Workflow steps">
+    <ol class="nodes">
+      <li data-id="trigger"><b>01</b><span>Slack trigger</span><i></i></li>
+      <li data-id="check"><b>02</b><span>Query check</span><i></i></li>
+      <li data-id="search"><b>03</b><span>Job search</span><i></i></li>
+      <li data-id="filter"><b>04</b><span>Fit filter</span><i></i></li>
+      <li data-id="dedup"><b>05</b><span>De-duplicate</span><i></i></li>
+      <li data-id="enrich"><b>06</b><span>Enrich</span><i></i></li>
+      <li data-id="score"><b>07</b><span>Score</span><i></i></li>
+      <li data-id="draft"><b>08</b><span>Draft email</span><i></i></li>
+      <li data-id="crm"><b>09</b><span>CRM</span><i></i></li>
+    </ol>
+    <div class="log" role="log" aria-live="polite"><p class="idle">Waiting for a search…</p></div>
+  </section>
+
+  <section class="out" hidden aria-label="Results">
+    <div class="tabs" role="tablist">
+      <button role="tab" aria-selected="true" data-tab="leads">Leads</button>
+      <button role="tab" aria-selected="false" data-tab="jobs">Jobs</button>
+      <button role="tab" aria-selected="false" data-tab="filtered">Filtered out</button>
+      <button role="tab" aria-selected="false" data-tab="errors">Errors</button>
+      <button role="tab" aria-selected="false" data-tab="draft">Draft</button>
+    </div>
+    <div class="panel" role="tabpanel" tabindex="0"></div>
+  </section>
+
+  <section class="notes">
+    <h2>How this differs from the client version</h2>
+    <ul>
+      <li><b>Contacts.</b> The client system finds a verified contact for each company through a paid enrichment API. This public demo never looks up people.</li>
+      <li><b>Sources.</b> The client searches a paid job API. This demo uses four free public boards, cached for six hours so it never overloads them.</li>
+      <li><b>CRM.</b> The client’s runs land in a 5-tab Google Sheet with an error workflow and retries. Here the same tabs are shown on the page.</li>
+    </ul>
+    <p class="src">Live jobs from <a href="https://remotive.com" target="_blank">Remotive</a>, <a href="https://remoteok.com" target="_blank">Remote OK</a>, <a href="https://www.arbeitnow.com" target="_blank">Arbeitnow</a> and <a href="https://jobicy.com" target="_blank">Jobicy</a>. Every job links to its original posting.</p>
+  </section>
+</main>
+<footer class="foot">© Mark Klent Bayucot · <a href="../">Back to the portfolio</a></footer>
+<script src="demo.js" type="module"></script>
+</body>
+</html>
