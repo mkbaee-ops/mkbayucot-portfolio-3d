@@ -25,12 +25,12 @@ document.querySelectorAll('.more-btn').forEach((b) => b.addEventListener('click'
 (() => {
   const dlg = document.getElementById('zoom'); if (!dlg || !dlg.showModal) return;
   dlg.setAttribute('data-lenis-prevent', '');
-  document.querySelectorAll('.card img, .mini img, .tcard img, .ev-shot img').forEach((img) => {
+  document.querySelectorAll('.card img, .mini img, .ev-shot img').forEach((img) => {
     const btn = document.createElement('button'); btn.type = 'button'; btn.className = 'zoomable';
-    btn.setAttribute('aria-label', 'Enlarge screenshot: ' + img.closest('.card, .mini, .tcard, .evalcase').querySelector('h3').textContent);
+    btn.setAttribute('aria-label', 'Enlarge screenshot: ' + img.closest('.card, .mini, .evalcase, .build').querySelector('h3').textContent);
     img.replaceWith(btn); btn.append(img);
     btn.addEventListener('click', () => {
-      const z = dlg.querySelector('img'); z.src = img.currentSrc || img.src; z.alt = img.alt;
+      const z = dlg.querySelector('img'); z.src = img.dataset.full || img.currentSrc || img.src; z.alt = img.alt;
       dlg.querySelector('.zoom-cap').textContent = img.alt; dlg.showModal();
     });
   });
@@ -419,7 +419,7 @@ function start() {
   const CALM = 6 + LATER.indexOf('#process');  // nebula calms down from here
   const navLinks = [...document.querySelectorAll('.links a')];
   // which nav link is lit for each later section (the story before them belongs to the system)
-  const NAV_OF = { '#system': '#system', '#projects': '#projects', '#work': '#work', '#evals': '#work', '#cases': '#cases', '#contact': '#contact' };
+  const NAV_OF = { '#system': '#system', '#projects': '#projects', '#work': '#work', '#evals': '#evals', '#cases': '#cases', '#contact': '#contact' };
   const want = { hp: 0, dp: 0, jp: 0, S: 0 }, cur = { hp: 0, dp: 0, jp: 0, S: 0 };
   const SHOT = location.search.includes('shot');
   let OFF = null, navNow = null;
@@ -535,8 +535,12 @@ function start() {
     G.utils.toArray('.ev-shot').forEach((f) => G.fromTo(f, { rotateX: 14, y: 40 }, { rotateX: 0, y: 0, ease: 'none', scrollTrigger: { trigger: f, start: 'top bottom', end: 'top 50%', scrub: 0.6 } }));
     { const parts = document.querySelectorAll('.ev-copy > *, .ev-row'); G.set(parts, { autoAlpha: 0, y: 24 });
       moment('.evalcase', () => G.to(parts, { autoAlpha: 1, y: 0, duration: 0.6, ease: 'power3.out', stagger: 0.05 })); }
-    G.set('.tcard', { autoAlpha: 0, y: 50 });
-    moment('.trio', () => G.to('.tcard', { autoAlpha: 1, y: 0, duration: 0.8, ease: 'power3.out', stagger: 0.12 }));
+    // builds 02-04: the story rises in parts, pipeline steps tick on in order
+    G.utils.toArray('.build').forEach((b) => {
+      const parts = b.querySelectorAll('.b-copy > *:not(.flow), .b-copy .flow li, .b-nums > div, .b-side .code-link');
+      G.set(parts, { autoAlpha: 0, y: 24 });
+      moment(b, () => G.to(parts, { autoAlpha: 1, y: 0, duration: 0.6, ease: 'power3.out', stagger: 0.05 }));
+    });
     // foundations: the practice builds deal in like small cards
     G.set('.mini', { autoAlpha: 0, y: 40, rotate: (i) => (i % 2 ? 2 : -2) });
     moment('.minis', () => G.to('.mini', { autoAlpha: 1, y: 0, rotate: 0, duration: 0.7, ease: 'back.out(1.6)', stagger: 0.08 }));

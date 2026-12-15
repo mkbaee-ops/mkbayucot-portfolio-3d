@@ -51,6 +51,7 @@
     <a href="#system">Agent system</a>
     <a href="#projects">AI pipelines</a>
     <a href="#work">n8n work</a>
+    <a href="#evals">AI builds</a>
     <a href="#cases">Case studies</a>
     <a href="#contact">Contact</a>
     <a class="menu-only" href="Mark-Klent-Bayucot-Resume.pdf" target="_blank" rel="noopener">Resume (PDF)</a>
@@ -282,7 +283,14 @@
     <div class="wrap">
       <p class="kicker rv">// 08 &nbsp;AI workflows, measured</p>
       <h2 class="rv">AI I test before I trust.</h2>
-      <p class="found-note rv">Four n8n portfolio builds on fictional companies and demo data, built and tested on a local n8n with the free Gemini tier. Not client work, and labelled that way.</p>
+      <p class="found-note rv">Four n8n portfolio builds on fictional companies and demo data, built and tested on a local n8n with the free Gemini tier. Not client work, and labelled that way. Every number below comes from a real test run.</p>
+      <ul class="ev-index rv" aria-label="The four builds">
+        <li><a href="#support-desk"><span>01</span>AI support desk</a></li>
+        <li><a href="#build-invoice"><span>02</span>Invoice AI</a></li>
+        <li><a href="#build-lead"><span>03</span>Lead research</a></li>
+        <li><a href="#build-content"><span>04</span>Content pipeline</a></li>
+        <li class="ev-repo"><a href="https://github.com/mkbaee-ops/n8n-ai-automation-portfolio" target="_blank" rel="noopener">All 4 on GitHub, workflow JSON included <i aria-hidden="true">↗</i></a></li>
+      </ul>
 
       <article class="evalcase" id="support-desk">
         <div class="ev-copy">
@@ -302,6 +310,7 @@
             <li><b>The fix</b> Two yes/no fields in the classifier’s schema (in scope, manipulation attempt) and a plain routing rule that sends those tickets to a person. About 200 extra tokens per ticket.</li>
             <li><b>Honest limits</b> One run per setup, so small changes can be noise; part of the judge gain is the judge itself (it lacked the order data in run 1). p95 latency rose on the free tier. One off-topic question is still answered.</li>
           </ul>
+          <a class="code-link" href="https://github.com/mkbaee-ops/n8n-ai-automation-portfolio/tree/main/01-ai-support-desk-agent" target="_blank" rel="noopener">Workflows, eval set and results on GitHub <i aria-hidden="true">↗</i></a>
         </div>
         <div class="ev-media">
           <figure class="vid-frame ev-shot">
@@ -312,14 +321,102 @@
             <span class="web-bar" aria-hidden="true"><i></i><i></i><i></i><em>triage + RAG agent · shared with the eval</em></span>
             <img src="img/n8n/support-triage.webp" width="1600" height="392" loading="lazy" decoding="async" alt="n8n canvas of the triage sub-workflow: knowledge-base warm-up, ticket classifier with a JSON schema, support agent with help-center search and order lookup tools, and the routing step">
           </figure>
+          <div class="ev-hitl">
+            <figure class="ev-shot ev-form">
+            <img src="img/n8n/support-review-form.webp" width="488" height="726" loading="lazy" decoding="async" alt="The reviewer form from a test run: a double-charge ticket, the decision set to Send reply, the AI draft pre-filled and edited by the reviewer, and a reviewer note">
+            </figure>
+            <figure class="ev-shot ev-run">
+              <span class="web-bar" aria-hidden="true"><i></i><i></i><i></i><em>handle ticket · human approved</em></span>
+            <img src="img/n8n/support-hitl-run.webp" width="1248" height="358" loading="lazy" decoding="async" alt="n8n execution of the Handle ticket workflow, succeeded in 41.9 s: the ticket took the human-in-the-loop path, the reviewer approved, and the reply was sent and logged">
+              <figcaption>A chargeback threat went to a person. The reviewer edited the AI draft in the form and sent it.</figcaption>
+            </figure>
+          </div>
         </div>
       </article>
 
-      <ul class="trio">
-        <li class="tcard"><img src="img/n8n/invoice-route.webp" width="1400" height="585" loading="lazy" decoding="async" alt="n8n canvas of the invoice route, dedup and human review sub-workflow"><div><p class="num"><span class="demo-tag">Portfolio build (demo data)</span></p><h3>Invoice / document AI</h3><p>PDF to strict-schema AI extraction, then code checks line math, totals, dates and duplicates. The AI never decides; doubtful invoices go to a pre-filled review form.</p><dl><div><dt>40</dt><dd>nodes</dd></div><div><dt>2</dt><dd>duplicates blocked in tests</dd></div></dl></div></li>
-        <li class="tcard"><img src="img/n8n/lead-research.webp" width="1400" height="688" loading="lazy" decoding="async" alt="n8n canvas of the lead research sub-workflow: fetch homepage, AI agent scores the lead against a rubric, writes a first email, saves a Gmail draft"><div><p class="num"><span class="demo-tag">Portfolio build (demo data)</span></p><h3>Lead research agent</h3><p>Reads each lead’s site with a robots.txt-aware fetch tool, scores fit against a written rubric with evidence, and drafts a first email for good fits only.</p><dl><div><dt>12–15 s</dt><dd>per lead, measured</dd></div><div><dt>0</dt><dd>emails sent, drafts only</dd></div></dl></div></li>
-        <li class="tcard"><img src="img/n8n/content-repurpose.webp" width="1400" height="429" loading="lazy" decoding="async" alt="n8n canvas of the content repurposing pipeline: transcript or article in, three AI writers, approval form, content queue"><div><p class="num"><span class="demo-tag">Portfolio build (demo data)</span></p><h3>Content repurposing pipeline</h3><p>One video or article becomes a LinkedIn post, an X thread and a newsletter blurb, each with its own prompt and schema, then an approve, edit and schedule form.</p><dl><div><dt>49</dt><dd>nodes</dd></div><div><dt>0</dt><dd>tweets over 280 characters</dd></div></dl></div></li>
-      </ul>
+      <article class="build" id="build-invoice">
+        <figure class="b-canvas ev-shot">
+          <span class="web-bar" aria-hidden="true"><i></i><i></i><i></i><em>Invoice AI · route, dedup &amp; human review</em></span>
+          <img src="img/n8n/invoice-canvas.webp" data-full="img/n8n/invoice-canvas-full.webp" width="1600" height="424" loading="lazy" decoding="async" alt="n8n canvas: find the existing invoice, decide the route, then clean invoices are written to the accounting sheet, duplicates are logged and AP is emailed, and doubtful invoices go to a review form whose decision writes, rejects or expires the invoice">
+          <p class="b-hint" aria-hidden="true">Swipe sideways · tap to enlarge</p>
+        </figure>
+        <div class="b-copy">
+          <p class="num"><span class="demo-tag">Portfolio build (demo data)</span> n8n · Gemini · Code · Sheets · Gmail · 40 nodes</p>
+          <h3>Invoice / document AI</h3>
+          <p class="sum">Reads an invoice PDF from an upload or a Gmail attachment. AI pulls the fields into a strict schema; plain code decides whether it is safe to book. The AI never decides.</p>
+          <ol class="flow" aria-label="Pipeline"><li>PDF in</li><li>AI extracts</li><li>Code checks</li><li>Dedup</li><li>Review form</li></ol>
+          <ul class="tested" aria-label="What the tests showed">
+            <li><b>Math caught</b> “subtotal + tax = 2201.51 but invoice total says 1980” sent to review, and the reviewer rejected it.</li>
+            <li><b>Fixed by a person</b> A missing invoice number and a due date before the invoice date were corrected in the pre-filled form, then booked.</li>
+            <li><b>Duplicates stopped</b> The same invoice was blocked twice, by webhook and by Gmail. A non-PDF got HTTP 415.</li>
+          </ul>
+        </div>
+        <div class="b-side">
+          <figure class="b-run ev-shot">
+            <span class="web-bar" aria-hidden="true"><i></i><i></i><i></i><em>execution · succeeded in 1m 12s</em></span>
+            <img src="img/n8n/invoice-run.webp" width="1248" height="308" loading="lazy" decoding="async" alt="n8n execution of the route and review workflow, succeeded in 1 min 12 s, with the review path lit green through to the approved write">
+            <figcaption>Execution · review path, approved with corrections</figcaption>
+          </figure>
+          <dl class="b-nums"><div><dt>5</dt><dd>sample PDFs + 1 Gmail attachment tested</dd></div><div><dt>1.1–3.2 s</dt><dd>extract + validate per invoice</dd></div></dl>
+          <a class="code-link" href="https://github.com/mkbaee-ops/n8n-ai-automation-portfolio/tree/main/02-invoice-document-ai" target="_blank" rel="noopener">Workflows and sample invoices on GitHub <i aria-hidden="true">↗</i></a>
+        </div>
+      </article>
+
+      <article class="build b-flip" id="build-lead">
+        <figure class="b-canvas ev-shot">
+          <span class="web-bar" aria-hidden="true"><i></i><i></i><i></i><em>Lead research · research, score &amp; draft one lead</em></span>
+          <img src="img/n8n/lead-canvas.webp" data-full="img/n8n/lead-canvas-full.webp" width="1600" height="443" loading="lazy" decoding="async" alt="n8n canvas: fetch the homepage, an AI agent scores the lead against a rubric with a fetch-page tool, a good fit gets a first email written and saved as a Gmail draft, and every outcome is written to the CRM">
+          <p class="b-hint" aria-hidden="true">Swipe sideways · tap to enlarge</p>
+        </figure>
+        <div class="b-copy">
+          <p class="num"><span class="demo-tag">Portfolio build (demo data)</span> n8n · Gemini agent · Sheets · Gmail · 56 nodes</p>
+          <h3>Lead research agent</h3>
+          <p class="sum">Reads each lead’s website politely, scores the fit against a written rubric with evidence for every point, and writes a first email for good fits only. A person still presses Send.</p>
+          <ol class="flow" aria-label="Pipeline"><li>Form · webhook · CRM</li><li>Dedup</li><li>robots.txt check</li><li>Rubric score</li><li>Gmail draft</li></ol>
+          <ul class="tested" aria-label="What the tests showed">
+            <li><b>Respects robots.txt</b> One fetcher checks robots.txt first, with timeouts and retries. The agent uses the same fetcher as its tool, so it cannot skip the rules.</li>
+            <li><b>Shows its evidence</b> Two fictional businesses scored A (90 and 75) and got drafts. The score lists evidence from the site for every criterion.</li>
+            <li><b>Keeps going</b> A blocked site, 3 failed fetches and duplicates across runs were logged and skipped. The batch never stopped.</li>
+          </ul>
+        </div>
+        <div class="b-side">
+          <figure class="b-run ev-shot">
+            <span class="web-bar" aria-hidden="true"><i></i><i></i><i></i><em>execution · succeeded in 14.7 s</em></span>
+            <img src="img/n8n/lead-run.webp" width="1248" height="481" loading="lazy" decoding="async" alt="n8n execution of one lead, succeeded in 14.7 s, with the path lit green from fetch to rubric score to Gmail draft and CRM row">
+            <figcaption>Execution · one lead fetched, scored and drafted</figcaption>
+          </figure>
+          <dl class="b-nums"><div><dt>11 / 14</dt><dd>leads researched; the rest were invalid or duplicates</dd></div><div><dt>12–15 s</dt><dd>per lead, measured</dd></div><div><dt>0</dt><dd>emails sent, drafts only</dd></div></dl>
+          <a class="code-link" href="https://github.com/mkbaee-ops/n8n-ai-automation-portfolio/tree/main/03-lead-research-agent" target="_blank" rel="noopener">Workflows and rubric on GitHub <i aria-hidden="true">↗</i></a>
+        </div>
+      </article>
+
+      <article class="build" id="build-content">
+        <figure class="b-canvas ev-shot">
+          <span class="web-bar" aria-hidden="true"><i></i><i></i><i></i><em>Content repurposing · URL to drafts to approval</em></span>
+          <img src="img/n8n/content-canvas.webp" data-full="img/n8n/content-canvas-full.webp" width="1600" height="352" loading="lazy" decoding="async" alt="n8n canvas: a form or webhook brings in a URL, a YouTube transcript or article text is fetched, three AI writers draft a LinkedIn post, an X thread and a newsletter section, the drafts are emailed for approval, and approved items go to the content queue">
+          <p class="b-hint" aria-hidden="true">Swipe sideways · tap to enlarge</p>
+        </figure>
+        <div class="b-copy">
+          <p class="num"><span class="demo-tag">Portfolio build (demo data)</span> n8n · Gemini · YouTube captions · Sheets · 49 nodes</p>
+          <h3>Content repurposing pipeline</h3>
+          <p class="sum">One video or article becomes a LinkedIn post, an X thread and a newsletter section, each with its own prompt and schema. An editor ticks, edits and schedules them in one form.</p>
+          <ol class="flow" aria-label="Pipeline"><li>YouTube or article</li><li>3 AI writers</li><li>Approve + edit</li><li>Queue</li><li>Scheduled publish (log only)</li></ol>
+          <ul class="tested" aria-label="What the tests showed">
+            <li><b>Free transcript</b> A YouTube transcript of 18,430 characters came back in 0.7 s, with no API key.</li>
+            <li><b>Edits kept</b> The editor changed the LinkedIn text in the form; the queue stored the edited version, not the AI draft.</li>
+            <li><b>Fails cheap</b> When a first parser bug returned no text, the guard stopped the run before any AI call and told the requester.</li>
+          </ul>
+        </div>
+        <div class="b-side">
+          <figure class="b-run ev-shot">
+            <span class="web-bar" aria-hidden="true"><i></i><i></i><i></i><em>execution · succeeded in 1m 52s</em></span>
+            <img src="img/n8n/content-run.webp" width="1248" height="341" loading="lazy" decoding="async" alt="n8n execution of the content repurposing workflow, succeeded in 1 min 52 s, from intake through the three writers and the approval form to the content queue">
+            <figcaption>Execution · approved and queued</figcaption>
+          </figure>
+          <dl class="b-nums"><div><dt>3</dt><dd>channels, each with its own prompt and schema</dd></div><div><dt>0</dt><dd>tweets over 280 characters</dd></div><div><dt>0</dt><dd>real posts: the publisher only logs, and re-runs found nothing to repeat</dd></div></dl>
+          <a class="code-link" href="https://github.com/mkbaee-ops/n8n-ai-automation-portfolio/tree/main/04-content-repurposing-pipeline" target="_blank" rel="noopener">Workflows on GitHub <i aria-hidden="true">↗</i></a>
+        </div>
+      </article>
     </div>
   </section>
 
