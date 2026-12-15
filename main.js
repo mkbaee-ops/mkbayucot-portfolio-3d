@@ -1,7 +1,8 @@
-/* Portfolio cinematic SAMPLE. One persistent hero object (Jarvis orb + 16 agent lights) and 2,339 particles that
-   become the postings of one Lead Engine run. Scroll is the timeline and it reverses.
-   Sections: hero (orb forms from "MK") -> dive (camera flies into the orb, exits beside the lead field) ->
-   journey (pinned, 4 beats: found, researched, enriched, drafted) -> end card. Facts: portfolio-3d/src/data only. */
+/* Portfolio cinematic. One persistent hero object (Jarvis orb + 16 agent lights) and 2,339 particles that become the
+   incoming work of the agent system. Scroll is the timeline and it reverses.
+   Sections: hero (orb forms from "MK") -> dive (camera flies into the orb) -> journey (pinned, 4 beats: asked, routed,
+   worked, gated) -> system diagram (pinned on desktop) -> AI pipelines -> n8n strip -> proof ... contact.
+   2026-12-14 (Mark): lead with AI engineering; Zapier/Make moved to a "Foundations" strip, labelled practice. */
 import * as THREE from 'three';
 import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
 import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
@@ -24,9 +25,9 @@ document.querySelectorAll('.more-btn').forEach((b) => b.addEventListener('click'
 (() => {
   const dlg = document.getElementById('zoom'); if (!dlg || !dlg.showModal) return;
   dlg.setAttribute('data-lenis-prevent', '');
-  document.querySelectorAll('.card img').forEach((img) => {
+  document.querySelectorAll('.card img, .mini img, .tcard img, .ev-shot img').forEach((img) => {
     const btn = document.createElement('button'); btn.type = 'button'; btn.className = 'zoomable';
-    btn.setAttribute('aria-label', 'Enlarge screenshot: ' + img.closest('.card').querySelector('h3').textContent);
+    btn.setAttribute('aria-label', 'Enlarge screenshot: ' + img.closest('.card, .mini, .tcard, .evalcase').querySelector('h3').textContent);
     img.replaceWith(btn); btn.append(img);
     btn.addEventListener('click', () => {
       const z = dlg.querySelector('img'); z.src = img.currentSrc || img.src; z.alt = img.alt;
@@ -34,6 +35,15 @@ document.querySelectorAll('.more-btn').forEach((b) => b.addEventListener('click'
     });
   });
   dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
+})();
+// workflow strip: "03 / 05" counter + bar (desktop: pinned scroll progress; phone: swipe position)
+const stripProgress = (() => {
+  const n = document.querySelector('.strip-n'), bar = document.querySelector('.strip-bar'), cards = document.querySelectorAll('.card').length;
+  const strip = document.querySelector('.strip');
+  const set = (p) => { if (!n) return; p = Math.min(1, Math.max(0, p)); const k = Math.min(cards, 1 + Math.round(p * (cards - 1)));
+    n.textContent = String(k).padStart(2, '0') + ' / ' + String(cards).padStart(2, '0'); bar.style.setProperty('--p', Math.max(1 / cards, p).toFixed(3)); };
+  if (strip) strip.addEventListener('scroll', () => { const m = strip.scrollWidth - strip.clientWidth; if (m > 0) set(strip.scrollLeft / m); }, { passive: true });
+  set(0); return set;
 })();
 (function booking() {
   const url = BOOKING_URL.trim(), box = document.getElementById('book');
@@ -56,6 +66,16 @@ document.querySelectorAll('.more-btn').forEach((b) => b.addEventListener('click'
 })();
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 if (still) root.classList.add('still');
+// pipeline clips: muted loops that play only while on screen; with reduced motion they wait on their poster with controls
+(() => {
+  const vids = [...document.querySelectorAll('.auto-vid')];
+  if (still || !('IntersectionObserver' in window)) { vids.forEach((v) => { v.controls = true; v.preload = 'none'; }); return; }
+  const io = new IntersectionObserver((es) => es.forEach((e) => {
+    const v = e.target;
+    if (e.isIntersecting) { v.preload = 'auto'; const p = v.play(); if (p && p.catch) p.catch(() => { v.controls = true; }); } else v.pause();
+  }), { rootMargin: '120px 0px', threshold: 0.2 });
+  vids.forEach((v) => io.observe(v));
+})();
 
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 const sm = (x) => { x = clamp(x); return x * x * x * (x * (x * 6 - 15) + 10); };
@@ -72,13 +92,13 @@ try {
   root.classList.add('no3d', 'ready'); if (window.__hideLoader) window.__hideLoader();
 }
 
-const N = 2339; // one particle per job posting screened in one Lead Engine run (profile.ts)
+const N = 2339; // particle count kept from the Lead Engine scene (no number is shown on screen)
 const LEAD = 7;
-const AGENTS = [ // the lights are the steps of the live n8n client workflow (k 0, 2, 3, 4, 7 act in the journey)
-  ['Slack', 'Recruiter asks'], ['JSearch', 'Job postings'], ['Filter', 'Agency + industry'], ['Prospeo', 'Contact lookup'],
-  ['Google Sheets', '5-tab CRM'], ['Dedup', 'Jobs + leads'], ['Groq AI', 'Query check'], ['Gmail', 'Draft only'],
-  ['Error workflow', 'Logs + retry'], ['Config', 'Run caps'], ['n8n', 'Workflows'], ['Webhook', 'Trigger'],
-  ['Claude Code', 'Agents'], ['Make', 'Scenarios'], ['Zapier', 'Zaps'], ['Python', 'Pipelines'],
+const AGENTS = [ // the 16 lights; only k 0, 2 and 7 show a label (in the journey), the rest are the agents' roles
+  ['Jarvis', 'front door'], ['Client Finder', 'agent'], ['Router', 'Claude Haiku picks the agent'], ['Python tools', 'agent CLI'],
+  ['Retry wrapper', '3 tries'], ['Proposal Writer', 'agent'], ['Website Builder', 'agent'], ['Draft', 'waits for my OK'],
+  ['YouTube Producer', 'agent'], ['Kids Shorts', 'agent'], ['GitHub Research', 'agent'], ['Cost Watcher', 'agent'],
+  ['Follow-up Tracker', 'agent'], ['Weekly Planner', 'agent'], ['Skill Coach', 'agent'], ['Content Repurposer', 'agent'],
 ];
 
 // deterministic random so every load (and every screenshot) looks the same
@@ -101,14 +121,17 @@ function start() {
     { base: '#1c1636', n1: '#9a5620', n2: '#5b2f8f', lc: '#ffb24a', hor: 0.0 },
     { base: '#181040', n1: '#7d32a3', n2: '#c8407e', lc: '#ff8fd0', hor: 0.0 },
     { base: '#111a44', n1: '#2c54b0', n2: '#e07a5a', lc: '#ffd29a', hor: 0.45 },
-    { base: '#0b1a3e', n1: '#2346a8', n2: '#1f8aa0', lc: '#a8e8ff', hor: 0.3 }, // 6 workflows
-    { base: '#0f1a46', n1: '#3656c0', n2: '#ff9a5c', lc: '#ffc27a', hor: 1.0 }, // 7 results
-    { base: '#0a2242', n1: '#147a8c', n2: '#3a4fd0', lc: '#8fe3ff', hor: 0.0 }, // 8 services
-    { base: '#171238', n1: '#5a2f9c', n2: '#c25a6a', lc: '#ffb88a', hor: 0.0 }, // 9 cases
-    { base: '#101638', n1: '#2c3a8a', n2: '#5b3a9a', lc: '#c8b8ff', hor: 0.0 }, // 10 process (calmer from here)
-    { base: '#0c1c3a', n1: '#1d5f7a', n2: '#2d4a9a', lc: '#9fe8ff', hor: 0.0 }, // 11 tools
-    { base: '#0f1636', n1: '#2a3a7a', n2: '#4a3a8a', lc: '#b8c8ff', hor: 0.0 }, // 12 faq
-    { base: '#121a46', n1: '#3a56c0', n2: '#ff8a5c', lc: '#ffc27a', hor: 0.7 }, // 13 contact
+    { base: '#0a1638', n1: '#1c4f9a', n2: '#5a2fa0', lc: '#9fd8ff', hor: 0.0 }, // 6 system diagram
+    { base: '#15123a', n1: '#7a3aa0', n2: '#1f7a9a', lc: '#ffb070', hor: 0.35 }, // 7 AI pipelines
+    { base: '#0b1a3e', n1: '#2346a8', n2: '#1f8aa0', lc: '#a8e8ff', hor: 0.3 }, // 8 n8n workflows
+    { base: '#101a40', n1: '#2a5ab8', n2: '#7a3aa0', lc: '#b8e0ff', hor: 0.0 }, // 9 evals (n8n AI builds)
+    { base: '#0f1a46', n1: '#3656c0', n2: '#ff9a5c', lc: '#ffc27a', hor: 1.0 }, // 10 results
+    { base: '#0a2242', n1: '#147a8c', n2: '#3a4fd0', lc: '#8fe3ff', hor: 0.0 }, // 10 services
+    { base: '#171238', n1: '#5a2f9c', n2: '#c25a6a', lc: '#ffb88a', hor: 0.0 }, // 11 cases
+    { base: '#101638', n1: '#2c3a8a', n2: '#5b3a9a', lc: '#c8b8ff', hor: 0.0 }, // 12 process (calmer from here)
+    { base: '#0c1c3a', n1: '#1d5f7a', n2: '#2d4a9a', lc: '#9fe8ff', hor: 0.0 }, // 13 foundations + stack
+    { base: '#0f1636', n1: '#2a3a7a', n2: '#4a3a8a', lc: '#b8c8ff', hor: 0.0 }, // 14 faq
+    { base: '#121a46', n1: '#3a56c0', n2: '#ff8a5c', lc: '#ffc27a', hor: 0.7 }, // 15 contact
   ].map((k) => ({ base: C(k.base), n1: C(k.n1), n2: C(k.n2), lc: C(k.lc), hor: k.hor }));
   const sky = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), new THREE.ShaderMaterial({
     uniforms: { uBase: { value: C('#0d1640') }, uN1: { value: C('#000') }, uN2: { value: C('#000') }, uLC: { value: C('#fff') },
@@ -295,12 +318,12 @@ function start() {
     phone: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>',
   };
   AGENTS.forEach(([n, r, at], k) => tag('a' + k, `<b>${n}</b> (${r})${at ? ' · ' + at : ''}`));
-  tag('imail', `<span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M3 15h18M9 4v16"/></svg></span><span><b>Google Sheets</b><br>lead row added</span>`, 'badge');
-  tag('iphone', `<span class="ic">${ICON.mail}</span><span><b>Prospeo</b><br>contact found</span>`, 'badge');
-  tag('jarvis', '<b>Client workflow</b> · n8n');
-  tag('lead', '<b>1 job posting</b>', 'amber');
-  tag('thr', '<b>Fit filter</b>', 'amber');
-  tag('draft', '<b>Gmail draft</b> · owner sends', 'amber');
+  tag('imail', `<span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m8 9-4 3 4 3M16 9l4 3-4 3M13.5 6l-3 12"/></svg></span><span><b>Python tools</b><br>browser, Google APIs</span>`, 'badge');
+  tag('iphone', `<span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 4v4h-4"/></svg></span><span><b>Retry wrapper</b><br>3 tries, time cap</span>`, 'badge');
+  tag('jarvis', '<b>Jarvis</b> · 16 agents');
+  tag('lead', '<b>1 request</b>', 'amber');
+  tag('thr', '<b>Router</b> · Claude Haiku', 'amber');
+  tag('draft', '<b>Draft</b> · waits for my OK', 'amber');
   const V = new THREE.Vector3();
   function place(id, x, y, z, op, dx = 12, dy = -12) {
     const t = tags[id];
@@ -374,12 +397,14 @@ function start() {
     L.thrX = cx - hx + 0.7 * 2 * hx;
     thrGeo.setFromPoints([new THREE.Vector3(L.thrX, cy - hy * 1.05, 0), new THREE.Vector3(L.thrX, cy + hy * 1.05, 0)]);
     const corner = [hw - 0.85, hh - 1.55, 0];
+    // one pose per later section (same order as LATER below); the orb is faint there and returns at contact
     L.poses = portrait ? [
-      [[0, hh * 0.58, 0], 0.42], [corner, 0.3], [corner, 0.24], [corner, 0.24],
-      [corner, 0.24], [[hw - 0.85, -hh + 1.7, 0], 0.28], [corner, 0.24], [[0, hh * 0.6, 0], 0.46],
+      [[0, hh * 0.58, 0], 0.42], [corner, 0.3], [corner, 0.3], [corner, 0.24], [corner, 0.24], [corner, 0.24],
+      [corner, 0.24], [[hw - 0.85, -hh + 1.7, 0], 0.28], [corner, 0.24], [corner, 0.24], [[0, hh * 0.6, 0], 0.46],
     ] : [
-      [[0, hh * 0.5, 0], 0.5], [[hw * 0.62, hh * 0.2, 0], 0.55], [[hw * 0.74, hh * 0.55, 0], 0.3], [[hw * 0.72, hh * 0.6, 0], 0.28],
-      [[hw * 0.72, hh * 0.5, 0], 0.32], [[hw * 0.62, -hh * 0.25, 0], 0.45], [[-hw * 0.72, hh * 0.2, 0], 0.38], [[hw * 0.56, hh * 0.3, 0], 0.72],
+      [[hw * 0.7, hh * 0.62, 0], 0.32], [[hw * 0.62, hh * 0.2, 0], 0.5], [[0, hh * 0.5, 0], 0.5], [[hw * 0.7, hh * 0.6, 0], 0.3], [[hw * 0.62, hh * 0.2, 0], 0.55],
+      [[hw * 0.74, hh * 0.55, 0], 0.3], [[hw * 0.72, hh * 0.6, 0], 0.28], [[hw * 0.72, hh * 0.5, 0], 0.32], [[hw * 0.62, -hh * 0.25, 0], 0.45],
+      [[-hw * 0.72, hh * 0.2, 0], 0.38], [[hw * 0.56, hh * 0.3, 0], 0.72],
     ];
     root.classList.toggle('portrait', portrait);
   }
@@ -388,11 +413,16 @@ function start() {
 
   // ---------- scroll ----------
   const secs = { hero: $('#top'), dive: $('#dive'), journey: $('#journey') };
-  const later = ['#work', '#results', '#services', '#cases', '#process', '#tools', '#faq', '#contact'].map((q) => $(q));
+  const LATER = ['#system', '#projects', '#work', '#evals', '#results', '#services', '#cases', '#process', '#foundations', '#faq', '#contact'];
+  const later = LATER.map((q) => $(q));
+  const LAST = 6 + LATER.length - 1;           // scene index of contact
+  const CALM = 6 + LATER.indexOf('#process');  // nebula calms down from here
   const navLinks = [...document.querySelectorAll('.links a')];
+  // which nav link is lit for each later section (the story before them belongs to the system)
+  const NAV_OF = { '#system': '#system', '#projects': '#projects', '#work': '#work', '#evals': '#work', '#cases': '#cases', '#contact': '#contact' };
   const want = { hp: 0, dp: 0, jp: 0, S: 0 }, cur = { hp: 0, dp: 0, jp: 0, S: 0 };
   const SHOT = location.search.includes('shot');
-  let OFF = null, navNow = -2;
+  let OFF = null, navNow = null;
   function measure() {
     const y = scrollY, g = (el) => { const r = el.getBoundingClientRect(); return { top: r.top + y, h: r.height }; };
     OFF = { dive: g(secs.dive), journey: g(secs.journey), later: later.map(g) };
@@ -445,7 +475,7 @@ function start() {
     // Case studies: the three big numbers land one by one; the portal shot drifts
     G.set('.case-res > div', { autoAlpha: 0, y: 30, scale: 0.7 });
     G.utils.toArray('.case-res').forEach((r) => moment(r, () => G.to(r.children, { autoAlpha: 1, y: 0, scale: 1, duration: 0.75, ease: 'back.out(2)', stagger: 0.14 })));
-    G.fromTo('.case-head img', { yPercent: 6, scale: 1.08 }, { yPercent: -6, scale: 1, ease: 'none', scrollTrigger: { trigger: '.case-head img', start: 'top bottom', end: 'bottom top', scrub: true } });
+    // (the talent-app shot stays still: it carries a privacy blur and a caption)
     // Process: steps arrive in order, numbers snap in
     G.set('.steps li', { autoAlpha: 0, y: 50 });
     moment('.steps', () => G.timeline()
@@ -470,16 +500,60 @@ function start() {
       const n = +b.dataset.n, suf = b.dataset.suf || '', o = { v: 0 };
       ST.create({ trigger: b, start: 'top 90%', once: true, onEnter: () => G.to(o, { v: n, duration: 1.6, ease: 'power2.out', onUpdate: () => { b.textContent = Math.round(o.v) + suf; } }) });
     });
+    // system diagram: desktop = pinned, the six stages light up in order and the caption follows;
+    // phone = no pin, each stage lights as it scrolls in. Without this code every stage is simply lit (CSS default).
+    const sysEl = $('#system'), sysParts = [...sysEl.querySelectorAll('[data-step]')], say = $('.sys-say');
+    const sysStep = (k) => {
+      sysParts.forEach((c) => { const s = +c.dataset.step; c.classList.toggle('lit', s <= k); c.classList.toggle('now', s === k); });
+      const cap = sysParts.find((c) => +c.dataset.step === k)?.querySelector('.cap');
+      if (say && cap && say.textContent !== cap.textContent) { say.textContent = cap.textContent; G.fromTo(say, { autoAlpha: 0, y: 10 }, { autoAlpha: 1, y: 0, duration: 0.45, ease: 'power2.out', overwrite: true }); }
+    };
+    G.matchMedia().add('(min-width: 901px) and (min-height: 640px)', () => {
+      root.classList.add('sys-anim'); sysStep(0);
+      ST.create({ trigger: '.sys-pin', start: 'top top', end: () => '+=' + Math.round(innerHeight * 2.4), pin: true, anticipatePin: 1,
+        onUpdate: (st) => { sysEl.style.setProperty('--sp', st.progress.toFixed(3)); sysStep(Math.min(5, Math.floor(st.progress * 6.2))); } });
+      return () => { root.classList.remove('sys-anim'); sysParts.forEach((c) => c.classList.remove('lit', 'now')); sysEl.style.removeProperty('--sp'); };
+    });
+    G.matchMedia().add('(max-width: 900px), (max-height: 639px)', () => {
+      root.classList.add('sys-anim');
+      sysParts.forEach((c) => ST.create({ trigger: c, start: 'top 78%', onEnter: () => c.classList.add('lit'), onLeaveBack: () => c.classList.remove('lit') }));
+      ST.create({ trigger: '.sys-map', start: 'top 78%', end: 'bottom 60%', onUpdate: (st) => sysEl.style.setProperty('--sp', st.progress.toFixed(3)) });
+      return () => { root.classList.remove('sys-anim'); sysParts.forEach((c) => c.classList.remove('lit', 'now')); sysEl.style.removeProperty('--sp'); };
+    });
+    // AI pipelines: the recording stands up out of the page; the three kids frames fan out of one stack
+    G.fromTo('.vid-frame', { rotateX: 18, y: 50, scale: 0.94 }, { rotateX: 0, y: 0, scale: 1, ease: 'none', scrollTrigger: { trigger: '.vid-frame', start: 'top bottom', end: 'top 40%', scrub: 0.6 } });
+    G.timeline({ scrollTrigger: { trigger: '.fan', start: 'top 90%', end: 'center 55%', scrub: 0.6 } })
+      .fromTo('.fan-l', { xPercent: 62, rotate: 0, scale: 0.9 }, { xPercent: 0, rotate: -7, scale: 1, ease: 'none' }, 0)
+      .fromTo('.fan-r', { xPercent: -62, rotate: 0, scale: 0.9 }, { xPercent: 0, rotate: 7, scale: 1, ease: 'none' }, 0)
+      .fromTo('.fan-c', { y: 40, scale: 0.92 }, { y: 0, scale: 1, ease: 'none' }, 0);
+    G.utils.toArray('.pipe').forEach((pipe) => {
+      const parts = pipe.querySelectorAll('.pipe-copy > *:not(.flow), .flow li');
+      G.set(parts, { autoAlpha: 0, y: 26 });
+      moment(pipe, () => G.to(parts, { autoAlpha: 1, y: 0, duration: 0.7, ease: 'power3.out', stagger: 0.06 }));
+    });
+    // evals: the support-desk case rises in parts, its screenshots stand up, the three demo builds deal in
+    G.utils.toArray('.ev-shot').forEach((f) => G.fromTo(f, { rotateX: 14, y: 40 }, { rotateX: 0, y: 0, ease: 'none', scrollTrigger: { trigger: f, start: 'top bottom', end: 'top 50%', scrub: 0.6 } }));
+    { const parts = document.querySelectorAll('.ev-copy > *, .ev-row'); G.set(parts, { autoAlpha: 0, y: 24 });
+      moment('.evalcase', () => G.to(parts, { autoAlpha: 1, y: 0, duration: 0.6, ease: 'power3.out', stagger: 0.05 })); }
+    G.set('.tcard', { autoAlpha: 0, y: 50 });
+    moment('.trio', () => G.to('.tcard', { autoAlpha: 1, y: 0, duration: 0.8, ease: 'power3.out', stagger: 0.12 }));
+    // foundations: the practice builds deal in like small cards
+    G.set('.mini', { autoAlpha: 0, y: 40, rotate: (i) => (i % 2 ? 2 : -2) });
+    moment('.minis', () => G.to('.mini', { autoAlpha: 1, y: 0, rotate: 0, duration: 0.7, ease: 'back.out(1.6)', stagger: 0.08 }));
     // workflows: pinned horizontal strip on wide screens, native swipe on phones
     G.matchMedia().add('(min-width: 901px)', () => {
       root.classList.add('js-motion');
       const track = $('.track'), dist = () => Math.max(0, track.scrollWidth - innerWidth + 48);
-      const tw = G.to(track, { x: () => -dist(), ease: 'none', scrollTrigger: { trigger: '.work-pin', start: 'top top', end: () => '+=' + dist(), pin: true, scrub: 0.7, invalidateOnRefresh: true } });
+      const tw = G.to(track, { x: () => -dist(), ease: 'none', scrollTrigger: { trigger: '.work-pin', start: 'top top', end: () => '+=' + dist(), pin: true, scrub: 0.7, invalidateOnRefresh: true,
+        onUpdate: (st) => stripProgress(st.progress) } });
       // each screenshot zooms out and settles as it slides past
       const zs = G.utils.toArray('.card').map((c, i) => G.fromTo(c.querySelector('img'), { scale: 1.35, yPercent: i % 2 ? 6 : -6 }, { scale: 1, yPercent: 0, ease: 'none',
         scrollTrigger: { trigger: c, containerAnimation: tw, start: 'left right', end: 'center center', scrub: true } }));
       return () => root.classList.remove('js-motion'); // gsap.matchMedia reverts the tweens and triggers itself
     });
+    // web design case: the two pages stand up out of the screen as they arrive
+    G.utils.toArray('.web-frame').forEach((f, i) => G.fromTo(f, { rotateX: 16, y: 40, rotateZ: i ? 1.5 : -1.5, autoAlpha: 0.35 }, { rotateX: 0, y: 0, rotateZ: 0, autoAlpha: 1, ease: 'none',
+      scrollTrigger: { trigger: f, start: 'top bottom', end: 'top 45%', scrub: 0.6 } }));
     G.matchMedia().add('(max-width: 900px)', () => {
       G.set('.card', { autoAlpha: 0, x: 80 });
       moment('.strip', () => G.to('.card', { autoAlpha: 1, x: 0, duration: 0.8, ease: 'power3.out', stagger: 0.1 }));
@@ -514,23 +588,23 @@ function start() {
     if (!swap) { oPos.fromArray(L.hero); orb.scale.setScalar(L.heroS); }
     else if (S < 6) { oPos.fromArray(L.jOrb).lerp(v3(L.poses[0][0]), post); orb.scale.setScalar(mix(L.jS, L.poses[0][1], post)); }
     else {
-      const i = Math.min(7, Math.floor(S - 6)), j = Math.min(7, i + 1), k = sm(S - 6 - i);
+      const nP = L.poses.length - 1, i = Math.min(nP, Math.floor(S - 6)), j = Math.min(nP, i + 1), k = sm(S - 6 - i);
       oPos.fromArray(L.poses[i][0]).lerp(v3(L.poses[j][0]), k);
       oPos.y += Math.sin(k * Math.PI) * 0.6; // arc between poses
       orb.scale.setScalar(mix(L.poses[i][1], L.poses[j][1], k));
     }
     orb.position.copy(oPos);
     const lc = palAt(S);
-    sky.material.uniforms.uNeb.value = S < 9.5 ? 1 : S < 12.5 ? mix(1, 0.6, seg(S, 9.5, 10.2)) : mix(0.6, 0.9, seg(S, 12.5, 13));
-    const navI = S < 6.6 ? (S > 1.2 ? 0 : -1) : S < 7.6 ? 1 : S < 8.6 ? 2 : S < 9.6 ? 3 : S >= 12.6 ? 4 : -1;
-    if (navI !== navNow) { navNow = navI; navLinks.forEach((a, n) => a.toggleAttribute('aria-current', n === navI)); if (navI >= 0) navLinks[navI].setAttribute('aria-current', 'true'); }
+    sky.material.uniforms.uNeb.value = S < CALM - 0.5 ? 1 : S < LAST - 0.5 ? mix(1, 0.6, seg(S, CALM - 0.5, CALM + 0.2)) : mix(0.6, 0.9, seg(S, LAST - 0.5, LAST));
+    const navWant = S < 1.2 ? '' : S < 5.6 ? '#system' : NAV_OF[LATER[Math.min(LATER.length - 1, Math.floor(S - 6 + 0.4))]] || '';
+    if (navWant !== navNow) { navNow = navWant; navLinks.forEach((a) => { const on = !!navWant && a.getAttribute('href') === navWant; a.toggleAttribute('aria-current', on); if (on) a.setAttribute('aria-current', 'true'); }); }
     const su = sky.material.uniforms; su.uT.value = time; su.uScroll.value = S * 0.35; su.uAsp.value = W / H;
     coreMat.uniforms.uTint.value.copy(lc); halo.material.color.copy(lc).lerp(C('#6fb8ff'), 0.5);
     D.pts.position.y = S * 0.9; D.pts.position.x = -S * 0.3;
     orb.rotation.y = time * 0.12 + hp * 1.2; orb.rotation.z = Math.sin(time * 0.3) * 0.05;
     const ignite = seg(it, 1.4, 2.2);
     const busy = win(jp, 0.0, 1.01, 0.08) * (1 - eS); // the orb dims a little while the lead is the subject
-    const pres = 1 - 0.94 * seg(S, 5.7, 6.15) * (1 - seg(S, 12.3, 12.95));
+    const pres = 1 - 0.94 * seg(S, 5.7, 6.15) * (1 - seg(S, LAST - 0.7, LAST - 0.05));
     const vis = ignite * pres;
     coreMat.uniforms.uGlow.value = vis * (1 - busy * 0.35) * (1 + 0.06 * Math.sin(time * 2));
     coreMat.uniforms.uT.value = time;
@@ -645,7 +719,7 @@ function start() {
       AG.C.set(wk > 0.01 ? [mix(0.7, 1, wk), mix(0.9, 0.72, wk), mix(1, 0.35, wk)] : [0.7, 0.9, 1], k * 3);
       AG.A[k] = glowOn * pres * mix(busy ? 0.55 : 0.95, 1, wk);
       AG.S[k] = mix(0.12 * orb.scale.x + 0.04, 0.16, wk);
-      place('a' + k, x, y, z, still || k === 3 || k === 4 ? 0 : wk);
+      place('a' + k, x, y, z, still || k === 3 || k === 4 ? 0 : wk, k === 0 ? -150 : 12, -12); // Jarvis label sits left of its light, clear of the request tag
     }
     for (const k of ['position', 'aColor', 'aAlpha', 'aSize']) AG.g.attributes[k].needsUpdate = true;
     place('jarvis', oPos.x, oPos.y + (W < H ? 1.5 : -1.75) * orb.scale.x, 0, ready && !still ? (1 - seg(hp, 0, 0.5)) * seg(it, 2.2, 2.8) : 0, -90, W < H ? -34 : 8);
