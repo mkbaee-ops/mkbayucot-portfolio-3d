@@ -92,7 +92,9 @@ input, textarea { caret-color: var(--text); accent-color: var(--done); }
 .brand { display: flex; align-items: center; gap: 10px; height: var(--top-h); padding: 0 16px; color: #fff; text-decoration: none; flex: none; }
 .brand-mark { width: 26px; height: 26px; flex: none; }
 .brand-name { font-weight: 700; font-size: 17px; letter-spacing: -0.02em; }
-.brand-org { margin: 2px 12px 12px; padding: 8px 10px; border-radius: var(--r-ctl); background: var(--navy-2); display: flex; align-items: center; gap: 10px; font-size: 13px; color: #E7ECF5; border: 1px solid var(--rail-line); width: calc(100% - 24px); text-align: left; }
+.brand-org { margin: 2px 12px 12px; padding: 8px 10px; border-radius: var(--r-ctl); background: transparent; display: flex; align-items: center; gap: 10px; font-size: 13px; line-height: 1.3; color: #E7ECF5; border: 0; box-shadow: inset 0 -1px 0 var(--rail-line); width: calc(100% - 24px); text-align: left; transition: background-color 140ms ease; }
+.brand-org:hover { background: var(--navy-2); }
+.brand-org small { margin-top: 1px; }
 .brand-org .org-badge { width: 22px; height: 22px; border-radius: 5px; background: #2B4373; color: #fff; display: grid; place-items: center; font-size: 11px; font-weight: 700; }
 .brand-org small { display: block; color: var(--rail-text); font-size: 11.5px; }
 .brand-org svg { margin-left: auto; opacity: .7; }
@@ -890,3 +892,7 @@ mark.hl { background: var(--sig-wash-2); color: inherit; border-radius: 3px; pad
 }
 .dr-head .meta span.fit { display: inline-grid; }
 .dr-head .meta .fit .fit-trk, .dr-head .meta .fit .fit-fil { display: block; }
+/* long licence names wrap inside their badge instead of running into the next column */
+.c-person > div { min-width: 0; }
+.c-certs .badge { height: auto; min-height: 22px; padding: 3px 7px; white-space: normal; line-height: 1.25; max-width: 100%; }
+.pool-top .pill { flex: none; white-space: nowrap; }

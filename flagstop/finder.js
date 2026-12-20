@@ -13,7 +13,7 @@
     if (type === 'signal') {
       const s = state.signals.find((x) => x.id === id) || state.signals[0];
       const r = s.roles[0];
-      return { type, id: s.id, title: r.title, city: cityKey(s), payMin: r.payMin, payMax: r.payMax, label: s.company, sub: `${r.title} · ${s.city}, ${s.state} · ${money(r.payMin)}–${money(r.payMax)}/hr · ${r.count} opening${r.count > 1 ? 's' : ''}`, openings: r.count };
+      return { type, id: s.id, title: r.title, city: cityKey(s), payMin: r.payMin, payMax: r.payMax, label: s.company, sub: `${r.title} · ${s.city}, ${s.state} · ${D.payRange(r.payMin, r.payMax)} · ${r.count} opening${r.count > 1 ? 's' : ''}`, openings: r.count };
     }
     if (type === 'job') {
       const j = state.jobs.find((x) => x.id === id) || state.jobs[0];
@@ -29,7 +29,7 @@
     if (!cache.has(key)) cache.set(key, F.match({ ...t, radius: radius || 40 }));
     return cache.get(key);
   }
-  const roleNoun = (title) => title.split(',')[0].replace(/ \/ /g, '/').toLowerCase();
+  const roleNoun = (title) => D.lower(title.split(',')[0].replace(/ \/ /g, '/'));
   const plural = (w, n) => (n === 1 ? w : w.endsWith('y') ? w.slice(0, -1) + 'ies' : w.endsWith('s') ? w : w + 's');
 
   // used by the signal panel and the company outreach draft
@@ -52,20 +52,20 @@
     const id = s.id;
     if (!r.list.length) return `<section class="dr-sec"><h3>${ic('users')}Ready candidates</h3><div class="empty" style="padding:20px"><h3>No ready candidates within 25 mi</h3><p>Widen the radius in Candidate Finder or start a talent pool for this role.</p><a class="btn sm" href="#/finder/signal/${id}">${ic('user-search')}Open Candidate Finder</a></div></section>`;
     return `<section class="dr-sec"><h3>${ic('users')}Ready candidates<span class="r"><span class="num">${r.list.length}</span> matches · <span class="num">${r.db}</span> in your database · <span class="num">${r.ext}</span> new</span></h3>
-      <ul class="ready">${r.list.slice(0, 4).map((m) => `<li>${av(m.p.name, m.p.hue)}<div class="rd-main"><div class="rd-name">${esc(m.p.name)}</div><div class="rd-sub">${srcTag(m.p.source)}<span>${m.dist} mi</span><span>${esc(m.p.avail)}</span><span>$${m.p.pay}/hr</span></div></div>${fitHTML(m.fit)}</li>`).join('')}</ul>
+      <ul class="ready">${r.list.slice(0, 4).map((m) => `<li>${av(m.p.name, m.p.hue)}<div class="rd-main"><div class="rd-name">${esc(m.p.name)}</div><div class="rd-sub">${srcTag(m.p.source)}<span>${m.dist} mi</span><span>${esc(m.p.avail)}</span><span>${F.payText(m.p)}</span></div></div>${fitHTML(m.fit)}</li>`).join('')}</ul>
       <a class="btn ghost sm see-all" href="#/finder/signal/${id}">See all ${r.list.length} in Candidate Finder ${ic('arrow-right', 'sm')}</a></section>`;
   };
 
   // ---------- pipeline hand-off ----------
   function toPipelineCandidate(p, stage, jobId) {
     const fam = F.familyOf(p.role);
-    const skillsBy = { warehouse: ['Sit-down forklift', 'RF scanning', 'Pallet jack', 'Cycle counts', 'Load building'], manufacturing: ['Setups and changeovers', 'Blueprint reading', 'Calipers and gauges', 'Lockout/tagout', 'SPC charts'], food: ['GMP', 'Line packing', 'Sanitation', 'Labeling', 'Food safety'] };
-    const emp = ['Ridgeline Cold Storage', 'Bellmont Foods', 'Westmark Distribution', 'Quarry Hill Plastics'][p.name.length % 4];
+    const skillsBy = { electrical: ['Conduit bending', 'Commercial wiring', 'Panel terminations', 'NEC code', 'Blueprint reading'], mechanical: ['Commercial rough-in', 'Brazing and soldering', 'Rooftop units', 'Backflow testing', 'Blueprint reading'], structure: ['Layout', 'Formwork', 'Rigging', 'Fall protection', 'Blueprint reading'], civil: ['Excavator', 'Grade checking', 'GPS machine control', 'Site logistics', 'Daily inspections'] };
+    const emp = ['Ridgeline Concrete', 'Bellmont Electric', 'Westmark Roofing', 'Quarry Hill Builders'][p.name.length % 4];
     return {
       id: 'cf-' + p.id + '-' + Date.now() % 100000, name: p.name, role: p.role, city: p.city, stage, days: 0, years: p.years, pay: p.pay, avail: p.avail,
       source: 'Candidate Finder · ' + SRC[p.source].label, rating: p.rating || 4,
       skills: skillsBy[fam].map((s, i) => ({ name: s, conf: +(0.95 - i * 0.05).toFixed(2) })), certs: p.certs.length ? p.certs : ['OSHA 10'],
-      exp: [{ title: p.role, company: emp, from: 2026 - Math.min(p.years, 4), to: 'now' }, { title: p.role, company: 'Harmon Freight Lines', from: 2026 - p.years, to: 2026 - Math.min(p.years, 4) }], hue: p.hue, job: jobId || null, finderId: p.id
+      exp: [{ title: p.role, company: emp, from: 2026 - Math.min(p.years, 4), to: 'now' }, { title: p.role, company: 'Harmon Mechanical', from: 2026 - p.years, to: 2026 - Math.min(p.years, 4) }], hue: p.hue, job: jobId || null, finderId: p.id
     };
   }
   App.addMatchesToJob = function (list, jobId) {
@@ -95,7 +95,7 @@
       ${fitHTML(m.fit, 'lg')}
       <div class="c-person">${av(p.name, p.hue, 'md')}<div><div class="c-name">${esc(p.name)}${opts.lit ? '<span class="badge b-new">NEW</span>' : ''}</div><div class="c-role">${esc(p.role)} · <span class="num">${p.years}</span> ${p.years === 1 ? 'yr' : 'yrs'}</div><div class="c-certs">${p.certs.slice(0, 2).map((c) => `<span class="badge">${ic('award')}${esc(c)}</span>`).join('')}</div></div></div>
       <ul class="c-why" aria-label="Why this match">${m.reasons.slice(0, 3).map((r) => `<li>${ic('check', 'sm')}<span>${esc(r)}</span></li>`).join('')}</ul>
-      <dl class="c-meta"><div><dt class="sr">Source</dt><dd>${srcTag(p.source)}</dd></div><div><dt>${ic('map-pin', 'sm')}<span class="sr">Distance</span></dt><dd><span class="num">${m.dist}</span> mi</dd></div><div><dt>${ic('calendar', 'sm')}<span class="sr">Availability</span></dt><dd>${esc(p.avail)}</dd></div><div><dt>${ic('dollar-sign', 'sm')}<span class="sr">Pay expectation</span></dt><dd><span class="num">$${p.pay}</span>/hr</dd></div></dl>
+      <dl class="c-meta"><div><dt class="sr">Source</dt><dd>${srcTag(p.source)}</dd></div><div><dt>${ic('map-pin', 'sm')}<span class="sr">Distance</span></dt><dd><span class="num">${m.dist}</span> mi</dd></div><div><dt>${ic('calendar', 'sm')}<span class="sr">Availability</span></dt><dd>${esc(p.avail)}</dd></div><div><dt>${ic('dollar-sign', 'sm')}<span class="sr">Pay expectation</span></dt><dd><span class="num">${F.payText(p)}</span></dd></div></dl>
       <div class="c-acts">${added ? `<span class="badge b-ok in-pipe">${ic('circle-check')}In pipeline</span><button class="btn ghost sm" type="button" data-cact="undo-add">${ic('undo-2')}Undo</button>` : `<button class="btn sm primary" type="button" data-cact="add"><span class="lbl-wrap"><span>${ic('user-plus')}Add to pipeline</span><span data-off>${ic('check')}Added</span></span></button>`}
         <button class="btn sm" type="button" data-cact="draft">${ic('message-square-text')}Draft message</button>
         <span class="gap" aria-hidden="true"></span>
@@ -275,14 +275,14 @@
   function candMsg(m, t, v, channel) {
     const p = m.p, first = p.name.split(' ')[0], role = roleNoun(t.title);
     const where = t.city.split(',')[0];
-    const pay = t.payMin ? `$${t.payMin}–$${t.payMax}/hr` : `about $${p.pay}/hr`;
+    const pay = t.payMin ? D.payRange(t.payMin, t.payMax) : `about ${F.payText(p)}`;
     const known = p.source === 'database' && /Placed/.test(p.history) ? `You did great work with us at ${p.history.replace(/^Placed with you at /, '').replace(/ in \d{4}.*$/, '')}, so I thought of you first. ` : '';
     const optOut = channel === 'sms' ? 'Reply STOP to opt out of job texts.' : 'Not looking? Reply UNSUBSCRIBE and we will remove you within 24 hours.';
-    const sign = channel === 'sms' ? '- Dana, Calder & Finch Staffing' : 'Dana Reyes\nCalder & Finch Staffing';
-    const greet = channel === 'sms' ? `Hi ${first}, it's Dana from Calder & Finch Staffing.` : `Hi ${first},\n\nThis is Dana from Calder & Finch Staffing.`;
+    const sign = channel === 'sms' ? '- Dana, Ridgebeam Trade Staffing' : 'Dana Reyes\nRidgebeam Trade Staffing';
+    const greet = channel === 'sms' ? `Hi ${first}, it's Dana from Ridgebeam Trade Staffing.` : `Hi ${first},\n\nThis is Dana from Ridgebeam Trade Staffing.`;
     const bodies = [
-      `${greet} ${known}We have ${role} work in ${where}, ${pay}, ${m.dist} mi from you. Want me to hold a spot? Reply YES and I'll call you today.`,
-      `${greet} Quick one: a ${role} opening in ${where} pays ${pay} and starts soon. You look like a strong fit (${p.certs[0] || p.years + ' yrs experience'}). Interested?`,
+      `${greet} ${known}We have ${role} work on a job site in ${where}, ${pay}, ${m.dist} mi from you. Want me to hold a spot on the crew? Reply YES and I'll call you today.`,
+      `${greet} Quick one: a ${role} spot on a ${where} project pays ${pay} and starts soon. You look like a strong fit (${p.certs[0] || p.years + ' yrs experience'}). Interested?`,
       `${greet} ${role[0].toUpperCase() + role.slice(1)} job, ${where}, ${pay}. Free for a 5-minute call this week?`
     ];
     return `${bodies[v % 3]}\n\n${sign}\n${optOut}`;
@@ -381,16 +381,16 @@
     };
   }
 
-  const ROLE_OPTS = ['Forklift Operator', 'Reach Truck Operator', 'Order Selector, freezer', 'Warehouse Associate', 'Machine Operator', 'CNC Operator', 'Assembler', 'MIG Welder', 'Maintenance Technician', 'Production Associate', 'Sanitation Technician', 'Line Lead'];
+  const ROLE_OPTS = ['Journeyman Electrician', 'Apprentice Electrician', 'Plumber', 'HVAC Technician', 'Pipefitter', 'Carpenter', 'Ironworker', 'Welder', 'Concrete Finisher', 'Roofer', 'Drywall Finisher', 'Construction Laborer', 'Heavy Equipment Operator', 'Crane Operator', 'Site Superintendent', 'Safety Officer'];
   const AREA_OPTS = ['Columbus, OH', 'Groveport, OH', 'Obetz, OH', 'Springfield, OH', 'Indianapolis, IN', 'Plainfield, IN', 'Greenwood, IN', 'Dayton, OH', 'West Chester, OH', 'Lima, OH'];
   function openPoolModal() {
-    const f = { name: '', title: 'Forklift Operator', city: 'Columbus, OH', radius: 25, schedule: 'Daily' };
+    const f = { name: '', title: 'Journeyman Electrician', city: 'Columbus, OH', radius: 25, schedule: 'Daily' };
     const m = App.modal(`<div class="modal-head"><div><h2 id="modal-title">New talent pool</h2><p>Flagstop keeps this group up to date from your licensed sources.</p></div><span style="flex:1"></span><button class="icon-btn" type="button" data-close aria-label="Close">${ic('x')}</button></div>
       <div class="modal-body"><form class="ss-form" id="pool-form" novalidate>
-        <label class="field">Pool name<input class="input" name="name" placeholder="e.g. Forklift certified, Columbus" data-autofocus><span id="pool-err" style="font-weight:500;color:var(--stop)" hidden>Give the pool a name so your team can find it.</span></label>
+        <label class="field">Pool name<input class="input" name="name" placeholder="e.g. Journeyman electricians, Columbus" data-autofocus><span id="pool-err" style="font-weight:500;color:var(--stop)" hidden>Give the pool a name so your team can find it.</span></label>
         <div class="ss-grid2"><label class="field">Role<select class="select" name="title">${ROLE_OPTS.map((r) => `<option>${r}</option>`).join('')}</select></label><label class="field">Centre of the area<select class="select" name="city">${AREA_OPTS.map((c) => `<option>${c}</option>`).join('')}</select></label></div>
         <fieldset><legend>Radius: <span class="num" id="pr-out">25</span> mi</legend><input type="range" name="radius" min="10" max="60" step="5" value="25" style="width:100%;--fill:30%" aria-label="Radius in miles"></fieldset>
-        <fieldset><legend>Must have</legend><div class="checks">${['Forklift certified (OSHA)', 'Reach truck certified', 'OSHA 10', 'Freezer experience', 'AWS D1.1 welding cert', 'GMP trained'].map((c) => `<label class="chk"><input type="checkbox" name="cert" value="${c}">${c}</label>`).join('')}</div></fieldset>
+        <fieldset><legend>Must have</legend><div class="checks">${['OSHA 30', 'NCCER Core', 'electrician licence', 'plumber licence', 'EPA 608 Universal', 'CDL Class A', 'NCCCO crane operator', 'AWS D1.1 welding cert'].map((c) => `<label class="chk"><input type="checkbox" name="cert" value="${c}">${c[0].toUpperCase() + c.slice(1)}</label>`).join('')}</div></fieldset>
         <div class="ss-grid2"><fieldset><legend>Sources</legend><div class="checks" style="flex-direction:column;align-items:flex-start">${Object.keys(SRC).map((k) => `<label class="check"><input type="checkbox" name="src" value="${k}" checked>${SRC[k].label}</label>`).join('')}</div></fieldset>
         <label class="field">Refresh<select class="select" name="schedule"><option>Daily</option><option>Weekdays</option><option>Weekly</option></select></label></div>
       </form>
@@ -402,7 +402,7 @@
       const fd = new FormData(form);
       f.name = fd.get('name').trim(); f.title = fd.get('title'); f.city = fd.get('city'); f.radius = +fd.get('radius'); f.schedule = fd.get('schedule');
       const certs = fd.getAll('cert'), srcs = new Set(fd.getAll('src'));
-      const list = F.match(f).filter((x) => srcs.has(x.p.source) && certs.every((c) => x.p.certs.includes(c)));
+      const list = F.match(f).filter((x) => srcs.has(x.p.source) && certs.every((c) => x.p.certs.some((pc) => pc.includes(c))));
       const n = String(list.length);
       const el = $('#pp-n', m.el); if (last === null) M.flap(el, n, { instant: true }); else if (n !== last) M.flap(el, n); last = n;
       const avg = list.length ? Math.round(list.reduce((a, x) => a + x.fit, 0) / list.length) : 0;

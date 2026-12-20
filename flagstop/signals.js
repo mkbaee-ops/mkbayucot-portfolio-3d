@@ -13,7 +13,7 @@
   };
   const SRC_LABEL = { google: 'Google Jobs', adzuna: 'Adzuna', greenhouse: 'Greenhouse', lever: 'Lever', careers: 'Careers page' };
   const badge = (b) => `<span class="badge ${BADGES[b].cls}">${ic(BADGES[b].icon)}${BADGES[b].label}</span>`;
-  const pay = (r) => `${money(r.payMin)}–${money(r.payMax)}/hr`;
+  const pay = (r) => D.payRange(r.payMin, r.payMax);
   const posted = (s) => { const d = Math.min(...s.roles.map((r) => r.days)); return s.justNow ? 'Found just now' : d <= 1 ? 'Posted today' : `Posted ${d}d ago`; };
   const counts = () => {
     const live = state.signals.filter((s) => !state.dismissed.has(s.id) && !state.added.has(s.id));
@@ -283,14 +283,14 @@
   function draft(s, v) {
     const r = s.roles[0], role = r.title.split(',')[0];
     const repost = s.badges.includes('reposted') ? `, and I noticed ${role} has been reposted` : '';
-    const sign = 'Dana Reyes\nBusiness Development, Calder & Finch Staffing';
+    const sign = 'Dana Reyes\nBusiness Development, Ridgebeam Trade Staffing';
     const rc = App.readyFor ? App.readyFor(s) : { list: [] };
     const rn = rc.list.length;
     const area = s.state === 'IN' ? 'the Indy metro' : 'central Ohio';
     const v3 = [
-      { subj: `${s.totalRoles} openings at ${s.company}`, body: `Hi ${s.contact.first},\n\nI saw ${s.company} has ${s.totalRoles} openings up in ${s.city} this week${repost}. ${rn ? `We already have ${rn} pre-screened ${rc.noun} within ${rc.within} mi of your site${rc.db ? `, ${rc.db} of them people we have placed or screened before` : ''}.` : `We place ${role.toLowerCase()}s across ${area} every week and usually have screened people ready within 48 hours.`}\n\nWould a 15-minute call on Thursday make sense to see if we can take a few of these off your plate?\n\n${sign}` },
-      { subj: `${role}s for ${s.city}: candidates ready this week`, body: `Hi ${s.contact.first},\n\nShort version: we have ${rn ? `${rn} pre-screened ${rc.noun} within ${rc.within} mi` : `pre-screened ${role.toLowerCase()}s near ${s.city}`} who can start this week, and your posts suggest you need ${s.totalRoles}.\n\nIf useful, I can send three profiles today, with no commitment. Should I?\n\n${sign}` },
-      { subj: `Quick question about your ${role} posts`, body: `Hi ${s.contact.first}, are you open to agency help on the ${role.toLowerCase()} roles in ${s.city}? ${rn ? `We have ${rn} ready within ${rc.within} mi.` : `We fill these in ${area} every week.`} Happy to send profiles.\n\nDana, Calder & Finch` }
+      { subj: `${s.totalRoles} openings at ${s.company}`, body: `Hi ${s.contact.first},\n\nI saw ${s.company} posted ${s.totalRoles} openings for ${s.city} job sites this week${repost}. ${rn ? `We already have ${rn} pre-screened ${rc.noun} within ${rc.within} mi of your site${rc.db ? `, ${rc.db} of them people we have placed or screened before` : ''}.` : `We place ${D.lower(role)}s across ${area} every week and usually have screened crews ready within 48 hours.`}\n\nWould a 15-minute call on Thursday make sense to see if we can take a few of these off your plate?\n\n${sign}` },
+      { subj: `${role}s for ${s.city}: crews ready this week`, body: `Hi ${s.contact.first},\n\nShort version: we have ${rn ? `${rn} pre-screened ${rc.noun} within ${rc.within} mi` : `pre-screened ${D.lower(role)}s near ${s.city}`} who can start this week, and your posts suggest you need ${s.totalRoles}.\n\nIf useful, I can send three profiles today, with no commitment. Should I?\n\n${sign}` },
+      { subj: `Quick question about your ${role} posts`, body: `Hi ${s.contact.first}, are you open to agency help on the ${D.lower(role)} roles in ${s.city}? ${rn ? `We have ${rn} ready within ${rc.within} mi.` : `We fill these in ${area} every week.`} Happy to send profiles.\n\nDana, Ridgebeam Trade Staffing` }
     ];
     return v3[v % 3];
   }
@@ -409,9 +409,9 @@
 
   // ---------------- run now ----------------
   const LATE = [
-    { company: 'Sable Point Fulfillment', industry: 'E-commerce fulfillment', size: '500-1000', city: 'Etna', state: 'OH', dist: 19, score: 89, search: 's1', badges: ['many', 'urgent'], roles: [['Warehouse Associate, peak', 12, 17.5, 19, 'lever', 0], ['Forklift Operator', 2, 19, 21, 'lever', 0]], why: ['14 roles posted 20 minutes ago', 'Peak-season language and "start Monday"', '19 mi from three of your placed forklift operators'], contact: ['Imogen Hartley', 'Site HR Lead', 0.93] },
-    { company: 'Larkspur Snack Co.', industry: 'Snack manufacturing', size: '200-500', city: 'Vandalia', state: 'OH', dist: 11, score: 73, search: 's4', badges: ['first'], roles: [['Packaging Operator', 4, 16.5, 18.5, 'google', 0]], why: ['First postings this year', 'Four packaging roles on second shift', 'Inside the Dayton search radius'], contact: ['Rhett Ambrose', 'Plant Manager', 0.81] },
-    { company: 'Coldwater Dairy Logistics', industry: 'Cold storage', size: '200-500', city: 'London', state: 'OH', dist: 28, score: 66, search: 's2', badges: ['reposted'], roles: [['Order Selector, cooler', 3, 20, 22.5, 'greenhouse', 0]], why: ['Selector role reposted after 10 days', '28 mi out, at the edge of the radius', 'Pay at market'], contact: ['Noor Haddad', 'HR Generalist', 0.74] }
+    { company: 'Sable Point Builders', industry: 'Commercial general contractor', size: '500-1000', city: 'Etna', state: 'OH', dist: 19, score: 89, search: 's1', badges: ['many', 'urgent'], roles: [['Journeyman Electrician, data center', 6, 36, 43, 'lever', 0], ['Apprentice Electrician, data center', 8, 22, 26, 'lever', 0]], why: ['14 electrical roles posted 20 minutes ago for a data center in Etna', '"Crews on site Monday" in both posts', '19 mi from three journeymen you placed this year'], contact: ['Imogen Hartley', 'Project Manager', 0.93] },
+    { company: 'Larkspur Roofing', industry: 'Storm restoration', size: '200-500', city: 'Vandalia', state: 'OH', dist: 11, score: 73, search: 's4', badges: ['first'], roles: [['Roofer, storm response', 4, 25, 30, 'google', 0]], why: ['First postings this year', 'Hail storm last week: 4 roofers needed for insurance repairs', 'Inside the Dayton search radius'], contact: ['Rhett Ambrose', 'Owner', 0.81] },
+    { company: 'Coldwater Excavating', industry: 'Site work', size: '200-500', city: 'London', state: 'OH', dist: 28, score: 66, search: 's2', badges: ['reposted'], roles: [['Heavy Equipment Operator, highway', 3, 32, 37, 'greenhouse', 0]], why: ['Operator role reposted after 10 days', '28 mi out, at the edge of the radius', 'State prevailing wage project'], contact: ['Noor Haddad', 'Field Operations Manager', 0.74] }
   ];
   let running = false;
   function runNow() {
@@ -442,7 +442,7 @@
       btn.disabled = false; btn.innerHTML = `${ic('refresh-cw')}Run now`;
       if (!M.reduced) prog.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 400, fill: 'forwards' });
       running = false;
-      toast(`Run complete: ${add.length} new signals, 1 hot`, { icon: 'radar', sub: 'Sable Point Fulfillment scored 89', action: 'Open', onAction: () => openSignal('late0') });
+      toast(`Run complete: ${add.length} new signals, 1 hot`, { icon: 'radar', sub: 'Sable Point Builders scored 89', action: 'Open', onAction: () => openSignal('late0') });
     }, 2450);
   }
   App.runNow = runNow;
@@ -452,12 +452,12 @@
   const SRC_OPTS = [['google', 'Google Jobs'], ['adzuna', 'Adzuna'], ['ats', 'Greenhouse / Lever'], ['careers', 'Company career pages']];
   function openSearch(id) {
     const ex = id ? state.searches.find((s) => s.id === id) : null;
-    const f = ex ? JSON.parse(JSON.stringify(ex)) : { name: '', keywords: ['forklift operator', 'warehouse associate'], excludes: ['CDL'], locations: ['Columbus, OH'], radius: 35, sizes: ['50-200', '200-500'], payMin: 16, payMax: 24, sources: ['google', 'adzuna', 'ats'], schedule: 'Daily 6:00 AM', notify: ['email', 'hot'], assignee: 'u1' };
+    const f = ex ? JSON.parse(JSON.stringify(ex)) : { name: '', keywords: ['journeyman electrician', 'apprentice electrician'], excludes: ['residential service'], locations: ['Columbus, OH'], radius: 35, sizes: ['50-200', '200-500'], payMin: 24, payMax: 44, sources: ['google', 'adzuna', 'ats'], schedule: 'Daily 6:00 AM', notify: ['email', 'hot'], assignee: 'u1' };
     const tagbox = (key, cls, ph) => `<div class="tagbox" data-tags="${key}">${f[key].map((t) => `<span class="tag ${cls}">${esc(t)}<button type="button" data-rm="${esc(t)}" aria-label="Remove ${esc(t)}">${ic('x', 'sm')}</button></span>`).join('')}<input type="text" placeholder="${ph}" aria-label="${ph}"></div>`;
     const html = `<div class="modal-head"><div><h2 id="modal-title">${ex ? 'Edit saved search' : 'New saved search'}</h2><p>Flagstop runs this every morning and scores every company it finds.</p></div><span style="flex:1"></span><button class="icon-btn" type="button" data-close aria-label="Close">${ic('x')}</button></div>
       <div class="modal-body">
         <form class="ss-form" id="ss-form" novalidate>
-          <label class="field">Search name<input class="input" name="name" value="${esc(f.name)}" placeholder="e.g. Forklift and warehouse, Columbus" data-autofocus><span class="muted" id="name-err" style="font-weight:500;color:var(--stop)" hidden>Give the search a name so your team can find it.</span></label>
+          <label class="field">Search name<input class="input" name="name" value="${esc(f.name)}" placeholder="e.g. Electricians, Columbus job sites" data-autofocus><span class="muted" id="name-err" style="font-weight:500;color:var(--stop)" hidden>Give the search a name so your team can find it.</span></label>
           <fieldset><legend>Keywords in the job title</legend>${tagbox('keywords', '', 'Add a keyword and press Enter')}</fieldset>
           <fieldset><legend>Exclude posts that mention</legend>${tagbox('excludes', 'ex', 'Add a word to exclude')}</fieldset>
           <div class="ss-grid2">
@@ -466,7 +466,7 @@
           </div>
           <fieldset><legend>Company size (employees)</legend><div class="checks">${SIZE_OPTS.map((s) => `<label class="chk"><input type="checkbox" name="size" value="${s}" ${f.sizes.includes(s) ? 'checked' : ''}>${s}</label>`).join('')}</div></fieldset>
           <div class="ss-grid2">
-            <fieldset><legend>Pay range ($/hr)</legend><div class="range2"><input class="input num" type="number" name="payMin" min="10" max="60" value="${f.payMin}" aria-label="Minimum pay"><span class="muted">to</span><input class="input num" type="number" name="payMax" min="10" max="80" value="${f.payMax}" aria-label="Maximum pay"></div></fieldset>
+            <fieldset><legend>Pay range ($/hr)</legend><div class="range2"><input class="input num" type="number" name="payMin" min="15" max="80" value="${f.payMin}" aria-label="Minimum pay"><span class="muted">to</span><input class="input num" type="number" name="payMax" min="10" max="80" value="${f.payMax}" aria-label="Maximum pay"></div></fieldset>
             <fieldset><legend>Run schedule</legend><select class="select" name="schedule" aria-label="Run schedule">${['Daily 6:00 AM', 'Weekdays 6:00 AM', 'Twice daily (6 AM, 1 PM)', 'Weekly, Monday 6:00 AM'].map((x) => `<option ${x === f.schedule ? 'selected' : ''}>${x}</option>`).join('')}</select></fieldset>
           </div>
           <fieldset><legend>Sources</legend><div class="checks">${SRC_OPTS.map(([k, l]) => `<label class="chk"><input type="checkbox" name="src" value="${k}" ${f.sources.includes(k) ? 'checked' : ''}>${l}</label>`).join('')}</div></fieldset>
@@ -495,7 +495,7 @@
       const sizeW = { '1-50': 0.12, '50-200': 0.3, '200-500': 0.3, '500-1000': 0.18, '1000+': 0.1 };
       const srcW = { google: 0.55, adzuna: 0.2, ats: 0.15, careers: 0.1 };
       const sizes = f.sizes.reduce((a, s) => a + sizeW[s], 0), srcs = f.sources.reduce((a, s) => a + srcW[s], 0);
-      const pw = Math.max(0.15, Math.min(1.3, (Math.min(f.payMax, 30) - Math.max(f.payMin, 13)) / 9));
+      const pw = Math.max(0.15, Math.min(1.3, (Math.min(f.payMax, 50) - Math.max(f.payMin, 18)) / 14));
       let n = (8 + kw * 7) * (0.6 + loc * 0.5) * Math.pow(f.radius / 35, 0.65) * (sizes / 0.6) * (srcs / 0.9) * pw * Math.pow(0.95, f.excludes.length);
       return Math.max(0, Math.round(n * 0.6));
     };
@@ -621,7 +621,7 @@
   // the conversion moment: card lands in Won, flips to CLIENT, two job orders travel to Jobs, counts flip on arrival
   function convert(p, card) {
     p.converted = true; p.touched = 'Won today';
-    const ROLE_BY_IND = ['Production Associate', 'Warehouse Associate', 'Machine Operator', 'Forklift Operator', 'Line Lead', 'Assembler'];
+    const ROLE_BY_IND = ['Carpenter', 'Construction Laborer', 'Journeyman Electrician', 'Concrete Finisher', 'Ironworker', 'Heavy Equipment Operator'];
     const sig = p.fromSignal && state.signals.find((x) => x.id === p.fromSignal);
     const r1 = sig ? sig.roles[0].title.split(',')[0] : ROLE_BY_IND[App.hueOf(p.company) % ROLE_BY_IND.length];
     const r2 = sig && sig.roles[1] ? sig.roles[1].title.split(',')[0] : ROLE_BY_IND[(App.hueOf(p.company) + 2) % ROLE_BY_IND.length];

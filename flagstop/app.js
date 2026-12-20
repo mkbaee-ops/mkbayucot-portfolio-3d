@@ -143,8 +143,8 @@
   }
   $('#theme-btn').addEventListener('click', () => setTheme(effectiveTheme() === 'dark' ? 'light' : 'dark'));
   $('#notif-btn').addEventListener('click', (e) => menu(e.currentTarget, [
-    { icon: 'flame', label: 'Harrow Valley Foods scored 94', run: () => { location.hash = '#/signals'; setTimeout(() => App.openSignal && App.openSignal('sig1'), 80); } },
-    { icon: 'calendar', label: 'Highmeadow Pet Foods site walk Wed 2:00', run: () => { location.hash = '#/signals/prospects'; } },
+    { icon: 'flame', label: 'Granite Ridge Builders scored 94', run: () => { location.hash = '#/signals'; setTimeout(() => App.openSignal && App.openSignal('sig1'), 80); } },
+    { icon: 'calendar', label: 'Highmeadow Construction Group job site walk Wed 2:00', run: () => { location.hash = '#/signals/prospects'; } },
     { icon: 'circle-check', label: 'Shanice Jefferson accepted the offer', run: () => { location.hash = '#/candidates'; } }
   ], { title: 'Notifications', align: 'right' }));
   document.addEventListener('click', (e) => { const t = e.target.closest('[data-toast]'); if (t) toast(t.dataset.toast, { icon: 'info' }); });
