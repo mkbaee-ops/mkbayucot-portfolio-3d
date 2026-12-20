@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en" data-type="software">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Flagstop · Hiring Signals for staffing agencies</title>
+<meta name="description" content="Flagstop finds companies hiring in your staffing niche every morning and turns them into scored client leads, next to your candidates, jobs and clients. Prototype with demo data.">
+<meta name="page-type" content="software">
+<meta name="site-kind" content="software">
+<meta name="theme-color" content="#0F1C33">
+<meta property="og:title" content="Flagstop · Hiring Signals for staffing agencies">
+<meta property="og:description" content="Every morning at 6:00, the companies hiring in your niche, scored and ready to call. Prototype with demo data.">
+<meta property="og:type" content="website">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/atkinson-hyperlegible-next-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css">
+<script>
+  (function () {
+    try { var t = localStorage.getItem('fs-theme'); if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t); } catch (e) {}
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('m-enter');
+  })();
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="app" data-enter>
+  <aside class="rail" id="rail" aria-label="Main navigation">
+    <a class="brand" href="#/signals" aria-label="Flagstop home">
+      <svg class="brand-mark" viewBox="0 0 26 26" aria-hidden="true"><rect width="26" height="26" rx="6" fill="#22355A"/><path d="M8 20V6" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/><path d="M9 6.5h9.5l-2.6 3.6 2.6 3.6H9z" fill="#FFC629"/></svg>
+      <span class="brand-name">Flagstop</span>
+    </a>
+    <button class="brand-org" type="button" data-toast="Prototype: every company, person and number here is fictional demo data">
+      <span class="org-badge" aria-hidden="true">CF</span>
+      <span>Calder &amp; Finch<small>Demo workspace</small></span>
+      <svg class="i sm" aria-hidden="true"><use href="#i-chevron-down"/></svg>
+    </button>
+    <nav class="nav" id="nav">
+      <a href="#/dashboard" data-route="dashboard"><svg class="i nav-ico" aria-hidden="true"><use href="#i-layout-dashboard"/></svg>Dashboard</a>
+      <a href="#/signals" data-route="signals"><svg class="i nav-ico" aria-hidden="true"><use href="#i-radar"/></svg>Hiring Signals<span class="hot-pill" id="nav-hot"><svg class="i" aria-hidden="true"><use href="#i-flame"/></svg><span class="flap-host">12</span></span></a>
+      <a href="#/finder" data-route="finder"><svg class="i nav-ico" aria-hidden="true"><use href="#i-user-search"/></svg>Candidate Finder<span class="count" id="nav-finder"></span></a>
+      <a href="#/candidates" data-route="candidates"><svg class="i nav-ico" aria-hidden="true"><use href="#i-users"/></svg>Candidates<span class="count" id="nav-cand">42</span></a>
+      <a href="#/jobs" data-route="jobs"><svg class="i nav-ico" aria-hidden="true"><use href="#i-briefcase"/></svg>Jobs<span class="count" id="nav-jobs">18</span></a>
+      <a href="#/clients" data-route="clients"><svg class="i nav-ico" aria-hidden="true"><use href="#i-building-2"/></svg>Clients<span class="count" id="nav-clients">9</span></a>
+      <a href="#/settings" data-route="settings"><svg class="i nav-ico" aria-hidden="true"><use href="#i-settings"/></svg>Settings</a>
+    </nav>
+    <p class="kbd-hint"><kbd>?</kbd> keyboard shortcuts</p>
+    <div class="rail-foot">
+      <span class="av md" style="--h:214" aria-hidden="true">DR</span>
+      <span class="who">Dana Reyes<small>Business development</small></span>
+    </div>
+  </aside>
+
+  <div class="work">
+    <header class="topbar">
+      <button class="icon-btn menu-btn" id="menu-btn" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="rail"><svg class="i lg" aria-hidden="true"><use href="#i-menu"/></svg></button>
+      <h1 class="crumbs" id="crumbs"></h1>
+      <button class="search-btn" id="search-btn" type="button" aria-label="Search and commands">
+        <svg class="i" aria-hidden="true"><use href="#i-search"/></svg><span>Search or jump to…</span><kbd id="kbd-mod">Ctrl K</kbd>
+      </button>
+      <button class="icon-btn" id="theme-btn" type="button" aria-label="Switch to dark theme"><svg class="i lg" aria-hidden="true"><use href="#i-moon"/></svg></button>
+      <button class="icon-btn" id="notif-btn" type="button" aria-label="Notifications, 3 unread"><svg class="i lg" aria-hidden="true"><use href="#i-bell"/></svg><span class="dot" aria-hidden="true"></span></button>
+    </header>
+    <main class="view" id="main" tabindex="-1"></main>
+  </div>
+</div>
+
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" role="dialog" aria-modal="false" aria-labelledby="dr-title"></aside>
+<div class="bulkbar" id="bulkbar" hidden role="region" aria-label="Bulk actions"></div>
+<div class="toasts" id="toasts" aria-live="polite"></div>
+<div id="layer"></div>
+
+<script src="icons.js"></script>
+<script src="data.js"></script>
+<script src="finder-data.js"></script>
+<script src="motion.js"></script>
+<script src="app.js"></script>
+<script src="signals.js"></script>
+<script src="finder.js"></script>
+<script src="views.js"></script>
+<script>FSApp.start();</script>
+</body>
+</html>
